@@ -1,0 +1,6 @@
+b36_fraction_claims-B36FractionClaims::absent_at_anchor         6,719
+b36_fraction_claims-B36FractionClaims::empty                    5,020
+b36_fraction_claims-B36FractionClaims::merkle_leaf_d10          5,435
+b36_fraction_claims-B36FractionClaims::mint                    26,530
+b36_fraction_claims-B36FractionClaims::redeem_1in               8,891
+b36_fraction_claims-B36FractionClaims::split_2in_2out          34,676

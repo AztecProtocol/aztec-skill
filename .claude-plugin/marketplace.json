@@ -1,0 +1,30 @@
+{
+  "name": "aztec-v6-skill",
+  "owner": {
+    "name": "Aztec v6 Skill maintainers"
+  },
+  "metadata": {
+    "description": "The Aztec v6 Skill: an agent skill for designing, building, reviewing and debugging private apps on Aztec v6."
+  },
+  "plugins": [
+    {
+      "name": "aztec-v6",
+      "source": "./",
+      "skills": [
+        "./skills/aztec-v6"
+      ],
+      "description": "Use for Aztec v6 app, wallet, FPC, and library design, development, review, or debugging. Covers Aztec.nr, notes, nullifiers, authwits, accounts, PXE, TXE, aztec.js, L1 bridges, and Noir in Aztec.",
+      "license": "Apache-2.0",
+      "keywords": [
+        "aztec",
+        "aztec-v6",
+        "noir",
+        "privacy",
+        "zero-knowledge",
+        "smart-contracts",
+        "agent-skills"
+      ],
+      "category": "development"
+    }
+  ]
+}

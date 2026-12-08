@@ -1,0 +1,3 @@
+B17: one operator deploys aztec-standards' Vault and shares Token bound to itself and links them in one BatchCall (sponsored and Fee Juice payers), with controls on set_shares_token. Build: clone github.com/AztecProtocol/aztec-standards at tag v6.0.0, run `aztec compile --package vault_contract`, then `aztec-nargo compile --package token_contract` and `aztec compile --package token_contract` (see BUILD results for why), set AZTEC_STANDARDS_TARGET to its target/ dir; run ../_harness/run.sh check.mjs against a local network.
+
+Backs, in the skill body (`skills/aztec-v6/references/full-skill.md`): §14.1 "Deploying a contract".

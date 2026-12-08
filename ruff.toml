@@ -1,0 +1,26 @@
+# Ruff settings for the Python that ships in this repository (the skill's scripts, the repository checks and tools,
+# and the claim checks). CI runs `ruff format --check` and `ruff check`; the version is pinned in .github/workflows/checks.yml.
+# Only the folders below are linted: anything else in a local checkout is not part of the repository's code.
+line-length = 120
+target-version = "py310"
+include = [
+    "skills/**/*.py",
+    "tools/skill-checks/**/*.py",
+    "tools/release/**/*.py",
+    "tools/renumber/**/*.py",
+    "tools/bibliography/add_entry.py",
+    "tools/bibliography/check_citations.py",
+    "tools/bibliography/check_pins.py",
+    "tools/bibliography/pins.py",
+    "tools/bibliography/repin.py",
+    "tools/bibliography/tests/*.py",
+    "checks/**/*.py",
+]
+extend-exclude = ["**/_vendor/**", "**/target/**", "**/node_modules/**"]
+
+[lint]
+# A small, fixed rule set: pyflakes (F), the pycodestyle error rules (E4, E7, E9) and import sorting (I).
+select = ["E4", "E7", "E9", "F", "I"]
+# E731 (a lambda bound to a name) and E741 (a variable named l) are style choices the existing code uses on purpose
+# for one-line helpers and line loops; rewriting them would churn measured evidence scripts for no gain.
+ignore = ["E731", "E741"]

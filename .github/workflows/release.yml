@@ -1,0 +1,66 @@
+# Releases with release-please. On every push to main it opens or updates a release pull request that raises the
+# version in the distribution manifests and writes CHANGELOG.md from the Conventional Commit titles merged since
+# the last release. Merging that pull request tags the release (vX.Y.Z) and publishes it with a skill ZIP.
+#
+# Token: the default GITHUB_TOKEN works, but pull requests it opens do not trigger other workflows, so the checks
+# would not run on the release pull request. If the checks are required for merging, add a repository secret
+# RELEASE_PLEASE_TOKEN (a fine-grained token or GitHub App token with contents and pull-requests write on this
+# repository); it is used when present.
+name: release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: Release pull request and tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      sha: ${{ steps.release.outputs.sha }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        id: release
+        with:
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  skill-zip:
+    name: Publish the Claude skill ZIP
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release-please.outputs.sha }}
+          persist-credentials: false
+
+      - name: Attach the Claude skill ZIP
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ needs.release-please.outputs.tag_name }}
+          RELEASE_VERSION: ${{ needs.release-please.outputs.version }}
+        run: |
+          archive="$RUNNER_TEMP/aztec-v6-skill-$RELEASE_VERSION.zip"
+          git archive --format=zip --prefix=aztec-v6/ --output="$archive" HEAD:skills/aztec-v6
+          python3 tools/release/shorten_skill_zip_description.py "$archive" .claude-plugin/marketplace.json
+          gh release upload "$RELEASE_TAG" "$archive"

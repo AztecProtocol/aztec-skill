@@ -1,0 +1,88 @@
+{
+ "rows": {
+  "private-only: no notes, no public (B25 one_mode)": {
+   "l2": 456000,
+   "da": 192,
+   "publicL2": 0,
+   "teardownL2": 0
+  },
+  "token: mint_to_private": {
+   "l2": 690366,
+   "da": 960,
+   "publicL2": 66266,
+   "teardownL2": 0
+  },
+  "token: transfer (private, 1 input note)": {
+   "l2": 513900,
+   "da": 1952,
+   "publicL2": 0,
+   "teardownL2": 0
+  },
+  "token: transfer (private, 3 input notes)": {
+   "l2": 545900,
+   "da": 2016,
+   "publicL2": 0,
+   "teardownL2": 0
+  },
+  "token: transfer_in_public": {
+   "l2": 670079,
+   "da": 256,
+   "publicL2": 79279,
+   "teardownL2": 0
+  },
+  "token: transfer_to_public": {
+   "l2": 768618,
+   "da": 1984,
+   "publicL2": 39368,
+   "teardownL2": 0
+  },
+  "token: transfer_to_private": {
+   "l2": 688770,
+   "da": 960,
+   "publicL2": 64670,
+   "teardownL2": 0
+  },
+  "nft: mint (public)": {
+   "l2": 668870,
+   "da": 256,
+   "publicL2": 78070,
+   "teardownL2": 0
+  },
+  "nft: transfer_to_private": {
+   "l2": 687966,
+   "da": 960,
+   "publicL2": 63866,
+   "teardownL2": 0
+  },
+  "nft: transfer_in_private": {
+   "l2": 529900,
+   "da": 1984,
+   "publicL2": 0,
+   "teardownL2": 0
+  },
+  "nft: transfer_to_public": {
+   "l2": 658718,
+   "da": 224,
+   "publicL2": 37118,
+   "teardownL2": 0
+  },
+  "amm: add_liquidity (second deposit)": {
+   "l2": 1232404,
+   "da": 4192,
+   "publicL2": 220779,
+   "teardownL2": 0
+  },
+  "amm: swap_exact_tokens_for_tokens": {
+   "l2": 972377,
+   "da": 2304,
+   "publicL2": 161527,
+   "teardownL2": 0
+  }
+ },
+ "nodeTxsLimits": {
+  "gas": {
+   "daGas": 55836,
+   "l2Gas": 6540000
+  }
+ }
+}

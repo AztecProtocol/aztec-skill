@@ -1,0 +1,199 @@
+== mainnet 0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f
+period: L1 26276085..26463993 (2026-10-26 09:52 .. 2026-11-21 14:11 UTC), fetched to head 26463995
+proposals 29864, slots spanned 31417, slots with a checkpoint 29864, missed 1553 (4.94%)
+longest runs of empty slots: [(12, '2026-10-29 20:33'), (8, '2026-11-21 06:44'), (7, '2026-10-29 21:21'), (6, '2026-11-21 03:30'), (6, '2026-11-20 19:17')]
+sequence anomalies (proposal not tip+1): 0
+prunes: 0
+invalidations: 0
+proof submissions 29543, distinct proven-to checkpoints 1046
+first proof after its epoch's end: median 1.8 min, p90 2.6, max 9.0, min -35.0
+first proof after its last checkpoint landed: median 3.0 min, p90 4.6, max 13.8, min 2.0
+example proof tx 0x281254166bddd311cedb43f464bab1e97ed9230330e0fe8006d42eef13f25b27 2026-11-08 17:14 to checkpoint 14838
+example proposal tx 0x11f65b32726a67adfd8b30d1fdb51f4d8dd001e767d57ea8642d721ebd948530 2026-11-08 19:05 checkpoint 14933
+epochs fully proven 981; epoch end -> proven: median 1.8 min, p90 2.6, max 9.0; epoch start -> proven: median 40.2 min, max 47.4
+== mainnet 0x91fF8bbD8Ebb07893010D50A48A1609e5EBd8E34
+period: L1 25533924..26463996 (2026-07-14 22:39 .. 2026-11-21 14:12 UTC), fetched to head 26463997
+proposals 148535, slots spanned 155578, slots with a checkpoint 148535, missed 7043 (4.53%)
+longest runs of empty slots: [(458, '2026-11-01 02:53'), (68, '2026-10-26 08:20'), (57, '2026-10-30 01:20'), (45, '2026-11-08 15:55'), (41, '2026-10-29 21:01')]
+sequence anomalies (proposal not tip+1): 0
+prunes: 7
+  2026-10-29 21:50 L1 26301200 proven=122943 pending=122963 removed 20 checkpoints (replayed tip 122963, replayed proven 122943) tx 0xe6923ec7847d36f4daaef3ef64d19c5011943fb67f954de76481b9defdc7d24e
+  2026-10-29 23:21 L1 26301656 proven=122943 pending=122952 removed 9 checkpoints (replayed tip 122952, replayed proven 122943) tx 0xca658959fd2b2c5484db9f68a54019d19bf88dddeda0a06151cf3c4597ee595d
+  2026-10-30 00:08 L1 26301887 proven=122943 pending=122952 removed 9 checkpoints (replayed tip 122952, replayed proven 122943) tx 0x3f317d68ffc493940fe3e198c0c6e499033f1f35c2d882d17a9eb8109f8e5bd1
+  2026-10-30 02:29 L1 26302585 proven=122944 pending=122953 removed 9 checkpoints (replayed tip 122953, replayed proven 122944) tx 0x7a223d08f80c76da448f9a15d447d69a971b9d4ae04bed3d50b4a4fa166f7df5
+  2026-11-05 16:09 L1 26349736 proven=129955 pending=129983 removed 28 checkpoints (replayed tip 129983, replayed proven 129955) tx 0x105b60c3c0b38eb5babeb932fc120544b6f477624820ef55de0c26dd1cb03aec
+  2026-11-20 15:49 L1 26457307 proven=147436 pending=147478 removed 42 checkpoints (replayed tip 147478, replayed proven 147436) tx 0x232d09b37e9f54ecf0bbce255398c5da503cff2f6aaf5f7fea99c87a478b3da2
+  2026-11-20 19:42 L1 26458467 proven=147537 pending=147594 removed 57 checkpoints (replayed tip 147594, replayed proven 147537) tx 0x65fe512793e5e5123b1c36369f60614bcd2ac6feaa2b8e012dff995fc4dda28d
+invalidations: 0
+proof submissions 169668, distinct proven-to checkpoints 6713
+first proof after its epoch's end: median 2.0 min, p90 22.2, max 38.2, min -35.2
+first proof after its last checkpoint landed: median 3.6 min, p90 49.0, max 76.6, min 2.0
+example proof tx 0x0f571261c6a3013d71b4f4d5134b334f1e700b8aee9e2ee2d103a623aa829d7f 2026-09-12 16:36 to checkpoint 68985
+example proposal tx 0x4e2e04f7ee116ab1fb4df84b6493e44583fc0ab642763199d76cf70039daa4e8 2026-09-17 05:57 checkpoint 74268
+epochs fully proven 4829; epoch end -> proven: median 2.0 min, p90 8.4, max 34.4; epoch start -> proven: median 40.4 min, max 72.8
+  prune 2026-10-29 21:50: removed checkpoints span epochs [4558, 4559] (2026-10-29 20:15 .. 2026-10-29 21:00); deadline 2026-10-29 21:32; last proposal before 2026-10-29 21:00; last proof before 2026-10-29 20:46
+  prune 2026-10-29 23:21: removed checkpoints span epochs [4560, 4561] (2026-10-29 21:50 .. 2026-10-29 22:41); deadline 2026-10-29 22:49; last proposal before 2026-10-29 22:41; last proof before 2026-10-29 20:46
+  prune 2026-10-30 00:08: removed checkpoints span epochs [4562, 4563] (2026-10-29 23:21 .. 2026-10-30 00:05); deadline 2026-10-30 00:06; last proposal before 2026-10-30 00:05; last proof before 2026-10-29 20:46
+  prune 2026-10-30 02:29: removed checkpoints span epochs [4564, 4565] (2026-10-30 00:09 .. 2026-10-30 01:19); deadline 2026-10-30 01:23; last proposal before 2026-10-30 01:19; last proof before 2026-10-30 01:10
+  prune 2026-11-05 16:09: removed checkpoints span epochs [4812, 4813] (2026-11-05 14:49 .. 2026-11-05 16:00); deadline 2026-11-05 16:06; last proposal before 2026-11-05 16:00; last proof before 2026-11-05 14:51
+  prune 2026-11-20 15:49: removed checkpoints span epochs [5374, 5375] (2026-11-20 14:30 .. 2026-11-20 15:46); deadline 2026-11-20 15:47; last proposal before 2026-11-20 15:46; last proof before 2026-11-20 15:03
+  prune 2026-11-20 19:42: removed checkpoints span epochs [5380, 5381] (2026-11-20 18:20 .. 2026-11-20 19:36); deadline 2026-11-20 19:37; last proposal before 2026-11-20 19:36; last proof before 2026-11-20 18:49
+== sepolia 0x66A41CB55F9a1e38A45A2Ac8685F12A61fBFab77
+period: L1 9843243..10371309 (2025-12-15 03:45 .. 2026-03-02 22:03 UTC), fetched to head 12182354
+proposals 77362, slots spanned 93316, slots with a checkpoint 77362, missed 15954 (17.10%)
+longest runs of empty slots: [(110, '2026-01-08 11:42'), (34, '2026-02-13 09:18'), (32, '2026-02-19 14:58'), (23, '2026-02-15 12:32'), (23, '2026-01-15 14:22')]
+sequence anomalies (proposal not tip+1): 0
+prunes: 2
+  2026-01-15 12:12 L1 10049033 proven=35649 pending=35710 removed 61 checkpoints (replayed tip 35710, replayed proven 35649) tx 0x50d5887b3544d92270d9781467a794b04a5a90974884fb4aa6ee82c1d6ac8e67
+  2026-01-15 13:29 L1 10049409 proven=35649 pending=35713 removed 64 checkpoints (replayed tip 35713, replayed proven 35649) tx 0x43cd689bb9de0a448b87e85f1314ddddda9a1c3f8ea76ccc20c46f618f0f28e4
+invalidations: 0
+proof submissions 3613, distinct proven-to checkpoints 2908
+first proof after its epoch's end: median 13.2 min, p90 14.0, max 36.6, min 2.6
+first proof after its last checkpoint landed: median 14.4 min, p90 15.2, max 37.8, min 3.8
+example proof tx 0xf46142ac651dc367d983c597a632ffa3a4269bf2549f6097cd71eb8d6d11bbbd 2026-01-23 03:28 to checkpoint 44276
+example proposal tx 0x9e82b9f39aae64671da789c2c4c9a70a92c5f7091764c950ecf33ef0b64a4c54 2026-01-18 03:29 checkpoint 38557
+epochs fully proven 2908; epoch end -> proven: median 13.2 min, p90 14.0, max 36.6; epoch start -> proven: median 51.6 min, max 75.0
+  prune 2026-01-15 12:12: removed checkpoints span epochs [1177, 1178] (2026-01-15 10:56 .. 2026-01-15 12:11); deadline 2026-01-15 12:12; last proposal before 2026-01-15 12:11; last proof before 2026-01-15 11:11
+  prune 2026-01-15 13:29: removed checkpoints span epochs [1179, 1180] (2026-01-15 12:12 .. 2026-01-15 13:28); deadline 2026-01-15 13:29; last proposal before 2026-01-15 13:28; last proof before 2026-01-15 11:11
+== sepolia 0x5932FCb01B6f63550C8bd91055613752480B6455
+period: L1 10391761..10391934 (2026-03-05 20:16 .. 2026-03-05 20:52 UTC), fetched to head 12182354
+proposals 21, slots spanned 31, slots with a checkpoint 21, missed 10 (32.26%)
+longest runs of empty slots: [(2, '2026-03-05 20:40'), (2, '2026-03-05 20:33'), (2, '2026-03-05 20:25'), (2, '2026-03-05 20:20'), (1, '2026-03-05 20:45')]
+sequence anomalies (proposal not tip+1): 0
+prunes: 0
+invalidations: 0
+proof submissions 0, distinct proven-to checkpoints 0
+example proposal tx 0x023d34dc865d52c8d7be695c9837215de7515218ba8f6650b8251ac6acafa35c 2026-03-05 20:32 checkpoint 11
+== sepolia 0xf6D0D42aCE06829bECB78C74F49879528fC632c1
+period: L1 10405420..11363306 (2026-03-08 00:03 .. 2026-07-27 18:18 UTC), fetched to head 12182354
+proposals 160264, slots spanned 170113, slots with a checkpoint 160264, missed 9849 (5.79%)
+longest runs of empty slots: [(3267, '2026-06-17 13:08'), (320, '2026-04-05 08:23'), (160, '2026-04-05 17:21'), (129, '2026-04-05 21:50'), (76, '2026-07-07 08:35')]
+sequence anomalies (proposal not tip+1): 0
+prunes: 12
+  2026-03-25 14:30 L1 10519294 proven=18166 pending=18224 removed 58 checkpoints (replayed tip 18224, replayed proven 18166) tx 0xd9e72a4b43823fbc93ad2c216d33c5c707c07483f651cc1f2bf4ed7c28ebbb15
+  2026-03-25 17:04 L1 10520034 proven=18226 pending=18289 removed 63 checkpoints (replayed tip 18289, replayed proven 18226) tx 0x67fb96dc208aee46ae5a00e034389200ae9184fc521ec08b18e90e1f41e7ad4c
+  2026-03-25 20:15 L1 10520964 proven=18321 pending=18383 removed 62 checkpoints (replayed tip 18383, replayed proven 18321) tx 0x1a002b95a6d26a062eb04cd5ef36e894ae31c9315efd8522a5f28dc77c03e376
+  2026-04-01 10:58 L1 10567114 proven=25964 pending=26025 removed 61 checkpoints (replayed tip 26025, replayed proven 25964) tx 0xa76c95ddbfc85844f3f9dc26bc80b1a782e95a4709d3cb55e2937d9e93a214a9
+  2026-04-01 16:43 L1 10568782 proven=26185 pending=26249 removed 64 checkpoints (replayed tip 26249, replayed proven 26185) tx 0xf5f8f11fa11e5d747f36a444c8596b9f8bf4a84b7fb454503fe33cbe60183bea
+  2026-04-01 18:39 L1 10569344 proven=26217 pending=26280 removed 63 checkpoints (replayed tip 26280, replayed proven 26217) tx 0x98a093f6c4490e2327bbf42dd1ee9b0ee37d40736f1a40124ff8b1a1b0d2c207
+  2026-05-24 15:46 L1 10912844 proven=87728 pending=87792 removed 64 checkpoints (replayed tip 87792, replayed proven 87728) tx 0xd83f0bd5c3aff069aacedd186f7d147910df25158e3730d8d2c750ad6c0e1097
+  2026-05-24 17:02 L1 10913221 proven=87728 pending=87789 removed 61 checkpoints (replayed tip 87789, replayed proven 87728) tx 0x76605f4e4622dab6564974342c37ae64d8cd34313dd73d63d348df86882fff05
+  2026-05-27 21:12 L1 10935776 proven=91292 pending=91342 removed 50 checkpoints (replayed tip 91342, replayed proven 91292) tx 0x17c9d8f0ab1ea81706c26abfef14bf5b1b0a98cfb8d0ea8759621dc3f530b6f8
+  2026-05-27 22:30 L1 10936144 proven=91292 pending=91340 removed 48 checkpoints (replayed tip 91340, replayed proven 91292) tx 0x61ed2522058fd4500482dea27ef7600669ad8da5f78b45288bb827fc779dd0a0
+  2026-06-20 06:29 L1 11099638 proven=114980 pending=115007 removed 27 checkpoints (replayed tip 115007, replayed proven 114980) tx 0x214448e3f947a358f4ad122dfc64c26908e3e7282dfca948b1f86b5c36f53aff
+  2026-07-13 11:16 L1 11263484 proven=142459 pending=142493 removed 34 checkpoints (replayed tip 142493, replayed proven 142459) tx 0xf0c26cecd433ecc75fe106de9e687df75536c2e2d7710ed4352cef509380cc8e
+invalidations: 0
+proof submissions 8285, distinct proven-to checkpoints 5178
+first proof after its epoch's end: median 11.0 min, p90 15.0, max 36.6, min -30.8
+first proof after its last checkpoint landed: median 12.0 min, p90 16.2, max 42.4, min 2.6
+example proof tx 0xdc5cbf24cfaf26835bd5bbf85eb64cee76163234bc72a6a0af413a7319aec638 2026-05-17 07:53 to checkpoint 79210
+example proposal tx 0xdce1c693894ec94eae59af09de481b4f57f2c11d263c2d5f74c246cd5847fdcf 2026-05-17 18:51 checkpoint 79762
+epochs fully proven 5148; epoch end -> proven: median 11.0 min, p90 15.0, max 36.6; epoch start -> proven: median 49.4 min, max 75.0
+  prune 2026-03-25 14:30: removed checkpoints span epochs [741, 742] (2026-03-25 13:12 .. 2026-03-25 14:27); deadline 2026-03-25 14:28; last proposal before 2026-03-25 14:27; last proof before 2026-03-25 13:42
+  prune 2026-03-25 17:04: removed checkpoints span epochs [745, 746] (2026-03-25 15:45 .. 2026-03-25 17:01); deadline 2026-03-25 17:02; last proposal before 2026-03-25 17:01; last proof before 2026-03-25 16:19
+  prune 2026-03-25 20:15: removed checkpoints span epochs [750, 751] (2026-03-25 18:57 .. 2026-03-25 20:13); deadline 2026-03-25 20:14; last proposal before 2026-03-25 20:13; last proof before 2026-03-25 19:29
+  prune 2026-04-01 10:58: removed checkpoints span epochs [998, 999] (2026-04-01 09:41 .. 2026-04-01 10:56); deadline 2026-04-01 10:57; last proposal before 2026-04-01 10:56; last proof before 2026-04-01 10:02
+  prune 2026-04-01 16:43: removed checkpoints span epochs [1007, 1008] (2026-04-01 15:26 .. 2026-04-01 16:42); deadline 2026-04-01 16:43; last proposal before 2026-04-01 16:42; last proof before 2026-04-01 15:46
+  prune 2026-04-01 18:39: removed checkpoints span epochs [1010, 1011] (2026-04-01 17:21 .. 2026-04-01 18:37); deadline 2026-04-01 18:38; last proposal before 2026-04-01 18:37; last proof before 2026-04-01 17:59
+  prune 2026-05-24 15:46: removed checkpoints span epochs [2993, 2994] (2026-05-24 14:29 .. 2026-05-24 15:44); deadline 2026-05-24 15:45; last proposal before 2026-05-24 15:44; last proof before 2026-05-24 14:49
+  prune 2026-05-24 17:02: removed checkpoints span epochs [2995, 2996] (2026-05-24 15:46 .. 2026-05-24 17:01); deadline 2026-05-24 17:02; last proposal before 2026-05-24 17:01; last proof before 2026-05-24 14:49
+  prune 2026-05-27 21:12: removed checkpoints span epochs [3114, 3115] (2026-05-27 19:55 .. 2026-05-27 21:10); deadline 2026-05-27 21:11; last proposal before 2026-05-27 21:10; last proof before 2026-05-27 20:08
+  prune 2026-05-27 22:30: removed checkpoints span epochs [3116, 3117] (2026-05-27 21:12 .. 2026-05-27 22:26); deadline 2026-05-27 22:28; last proposal before 2026-05-27 22:26; last proof before 2026-05-27 20:08
+  prune 2026-06-20 06:29: removed checkpoints span epochs [3890] (2026-06-17 12:33 .. 2026-06-17 13:07); deadline 2026-06-17 13:50; last proposal before 2026-06-17 13:07; last proof before 2026-06-17 12:52
+  prune 2026-07-13 11:16: removed checkpoints span epochs [4861, 4862] (2026-07-13 10:36 .. 2026-07-13 11:15); deadline 2026-07-13 11:16; last proposal before 2026-07-13 11:15; last proof before 2026-07-13 10:44
+== sepolia 0xE4394F118B115De2bDad88Ee1abd599cf5d25c70
+period: L1 11080876..11172626 (2026-06-17 15:47 .. 2026-06-30 12:21 UTC), fetched to head 12182354
+proposals 13736, slots spanned 15430, slots with a checkpoint 13736, missed 1694 (10.98%)
+longest runs of empty slots: [(3, '2026-06-28 06:41'), (3, '2026-06-26 06:44'), (3, '2026-06-26 06:00'), (2, '2026-06-30 12:12'), (2, '2026-06-30 12:08')]
+sequence anomalies (proposal not tip+1): 0
+prunes: 0
+invalidations: 0
+proof submissions 751, distinct proven-to checkpoints 482
+first proof after its epoch's end: median 7.0 min, p90 8.2, max 10.8, min 4.8
+first proof after its last checkpoint landed: median 8.2 min, p90 10.4, max 13.8, min 6.0
+example proof tx 0xa4dcaa33bb57f76569f6f5c01b3ae71d0911e2a1f7d542a1bc89af83211de012 2026-06-24 02:47 to checkpoint 7224
+example proposal tx 0x93292b128ed22a2eefdd3d6ada5888c30372f7f108fdad05a6d83813607033de 2026-06-23 18:47 checkpoint 6869
+epochs fully proven 482; epoch end -> proven: median 7.0 min, p90 8.2, max 10.8; epoch start -> proven: median 45.4 min, max 49.2
+== sepolia 0xfE6061806CaC748085904a010d2D9E33B8031741
+period: L1 11173038..11263955 (2026-06-30 13:44 .. 2026-07-13 12:53 UTC), fetched to head 12182354
+proposals 15414, slots spanned 15558, slots with a checkpoint 15414, missed 144 (0.93%)
+longest runs of empty slots: [(6, '2026-07-05 13:25'), (3, '2026-07-13 12:48'), (2, '2026-07-13 12:08'), (2, '2026-07-13 11:52'), (2, '2026-07-13 11:30')]
+sequence anomalies (proposal not tip+1): 0
+prunes: 3
+  2026-07-06 17:37 L1 11216888 proven=7262 pending=7318 removed 56 checkpoints (replayed tip 7318, replayed proven 7262) tx 0x3de71503d53d325037b44b56db9d5f42a3b475dd7a8c54b63ae71fa7c3f54e5f
+  2026-07-09 10:16 L1 11235703 proven=10408 pending=10471 removed 63 checkpoints (replayed tip 10471, replayed proven 10408) tx 0x05b9aa55f75e9784d74cee8511f4cfd899d7f867f88eb943660751779e4c6891
+  2026-07-13 12:11 L1 11263749 proven=15208 pending=15265 removed 57 checkpoints (replayed tip 15265, replayed proven 15208) tx 0x4ac9704eef25f6580ceda0f32ae6d98836114e935921e2b7755ac10cd9d25220
+invalidations: 0
+proof submissions 480, distinct proven-to checkpoints 480
+first proof after its epoch's end: median 7.2 min, p90 8.6, max 19.4, min -23.6
+first proof after its last checkpoint landed: median 8.4 min, p90 9.8, max 20.6, min 5.2
+example proof tx 0xf5e2bfc2e084720eed56185eecd24d39b232ad52dc67580c4a777dba11c2659d 2026-07-07 01:23 to checkpoint 7641
+example proposal tx 0xe904608282395e15060895fc84402225c5f8c30807600a682084cab300514ace 2026-07-07 01:28 checkpoint 7652
+epochs fully proven 479; epoch end -> proven: median 7.2 min, p90 8.6, max 19.4; epoch start -> proven: median 45.6 min, max 57.8
+  prune 2026-07-06 17:37: removed checkpoints span epochs [332, 333] (2026-07-06 16:18 .. 2026-07-06 17:34); deadline 2026-07-06 17:35; last proposal before 2026-07-06 17:34; last proof before 2026-07-06 16:24
+  prune 2026-07-09 10:16: removed checkpoints span epochs [433, 434] (2026-07-09 08:58 .. 2026-07-09 10:12); deadline 2026-07-09 10:13; last proposal before 2026-07-09 10:12; last proof before 2026-07-09 09:04
+  prune 2026-07-13 12:11: removed checkpoints span epochs [586, 587] (2026-07-13 10:52 .. 2026-07-13 12:07); deadline 2026-07-13 12:08; last proposal before 2026-07-13 12:07; last proof before 2026-07-13 10:58
+== sepolia 0xD73A91bdcF6891C7642F3e460036e1ef2CC23178
+period: L1 11264480..12182350 (2026-07-13 14:41 .. 2026-11-21 14:15 UTC), fetched to head 12182354
+proposals 152471, slots spanned 157179, slots with a checkpoint 152471, missed 4708 (3.00%)
+longest runs of empty slots: [(60, '2026-10-06 13:36'), (60, '2026-09-28 10:36'), (29, '2026-10-27 07:57'), (4, '2026-11-04 21:55'), (3, '2026-11-19 22:07')]
+sequence anomalies (proposal not tip+1): 0
+prunes: 4
+  2026-07-17 10:53 L1 11291307 proven=4512 pending=4576 removed 64 checkpoints (replayed tip 4576, replayed proven 4512) tx 0x74d171826875d9cb74086c82f9e154556b13589ab04b5b07aa447208bbc83923
+  2026-07-25 06:24 L1 11345899 proven=13822 pending=13886 removed 64 checkpoints (replayed tip 13886, replayed proven 13822) tx 0xb2f5a4baf214cdd93092b922ed8d972b30266ac52a4fa92744856ef27d4427f7
+  2026-08-14 13:27 L1 11487477 proven=37924 pending=37988 removed 64 checkpoints (replayed tip 37988, replayed proven 37924) tx 0xc4ad10c5187b92a337f5f72c43520e7dd65c61aec1586bf032eb9b10e67ded1e
+  2026-08-18 15:22 L1 11515920 proven=42753 pending=42817 removed 64 checkpoints (replayed tip 42817, replayed proven 42753) tx 0x66aaf67d67c7865427164ecd09c1292c84686c3a3c8b7839e4dd43721203921c
+invalidations: 0
+proof submissions 5274, distinct proven-to checkpoints 5000
+first proof after its epoch's end: median 6.0 min, p90 7.8, max 25.2, min -32.2
+first proof after its last checkpoint landed: median 7.2 min, p90 9.2, max 39.6, min 2.4
+example proof tx 0x172c8550fe43bbf382d2aba558197e4c16dc12b81682e99f659997a707e41e57 2026-09-18 06:46 to checkpoint 79505
+example proposal tx 0xdd8a9748a07968052878239f72ba16e5a7ca88c6e24fce0d12869a0890d7a3a9 2026-09-15 08:06 checkpoint 75980
+epochs fully proven 4901; epoch end -> proven: median 6.0 min, p90 7.8, max 25.2; epoch start -> proven: median 44.4 min, max 63.6
+  prune 2026-07-17 10:53: removed checkpoints span epochs [220, 221] (2026-07-17 09:34 .. 2026-07-17 10:49); deadline 2026-07-17 10:51; last proposal before 2026-07-17 10:49; last proof before 2026-07-17 09:40
+  prune 2026-07-25 06:24: removed checkpoints span epochs [513, 514] (2026-07-25 05:05 .. 2026-07-25 06:21); deadline 2026-07-25 06:22; last proposal before 2026-07-25 06:21; last proof before 2026-07-25 05:10
+  prune 2026-08-14 13:27: removed checkpoints span epochs [1274, 1275] (2026-08-14 12:07 .. 2026-08-14 13:23); deadline 2026-08-14 13:24; last proposal before 2026-08-14 13:23; last proof before 2026-08-14 12:12
+  prune 2026-08-18 15:22: removed checkpoints span epochs [1427, 1428] (2026-08-18 14:03 .. 2026-08-18 15:18); deadline 2026-08-18 15:19; last proposal before 2026-08-18 15:18; last proof before 2026-08-18 14:10
+== sepolia 0x8c2fb2A68A3d362ab1DE99E06F83f8903160BbD9
+period: L1 11800368..11898165 (2026-09-28 11:59 .. 2026-10-12 10:02 UTC), fetched to head 12182354
+proposals 16668, slots spanned 16704, slots with a checkpoint 16668, missed 36 (0.22%)
+longest runs of empty slots: [(23, '2026-10-06 13:37'), (2, '2026-10-10 17:02'), (2, '2026-10-10 08:50'), (2, '2026-10-03 14:32'), (2, '2026-10-02 15:26')]
+sequence anomalies (proposal not tip+1): 0
+prunes: 0
+invalidations: 0
+proof submissions 1845, distinct proven-to checkpoints 522
+first proof after its epoch's end: median 4.6 min, p90 5.0, max 7.0, min 2.6
+first proof after its last checkpoint landed: median 5.8 min, p90 6.2, max 22.0, min 3.8
+example proof tx 0x770d5645eddc04fd556ac54c297ab359675b70e084cf28ee85fb8e6f5c8a6c4c 2026-10-05 11:44 to checkpoint 8379
+example proposal tx 0xf5e6099da070dc4cd2e95f6448ee5d2d1c6d0233a69602ddba2787d190e78407 2026-10-05 10:45 checkpoint 8335
+epochs fully proven 522; epoch end -> proven: median 4.6 min, p90 5.0, max 7.0; epoch start -> proven: median 43.0 min, max 45.4
+== sepolia 0xEd1eB2eB670b42E2fB5A478c076A264b9604089d
+period: L1 11898683..11969707 (2026-10-12 11:46 .. 2026-10-22 13:02 UTC), fetched to head 12182354
+proposals 12047, slots spanned 12064, slots with a checkpoint 12047, missed 17 (0.14%)
+longest runs of empty slots: [(2, '2026-10-20 14:35'), (2, '2026-10-20 00:02'), (2, '2026-10-16 09:31'), (2, '2026-10-15 02:14'), (2, '2026-10-14 02:49')]
+sequence anomalies (proposal not tip+1): 0
+prunes: 1
+  2026-10-14 02:51 L1 11910382 proven=1885 pending=1949 removed 64 checkpoints (replayed tip 1949, replayed proven 1885) tx 0x273d6b7ef71227a05701da142148c2adad3ebd48e1e9b73aad48c9545bcd3f2d
+invalidations: 0
+proof submissions 1032, distinct proven-to checkpoints 375
+first proof after its epoch's end: median 4.6 min, p90 5.2, max 29.2, min 1.6
+first proof after its last checkpoint landed: median 5.8 min, p90 6.4, max 30.4, min 2.8
+example proof tx 0xaa3620f7ab2f44c9a93e1c93636b64491725a719b508d7dbe85d56372e8c6b57 2026-10-17 13:27 to checkpoint 6007
+example proposal tx 0x91b87bd1cbebfd7648333d408b481c3c2075a96b1e3e0d94577ff355077144a1 2026-10-17 12:25 checkpoint 5960
+epochs fully proven 375; epoch end -> proven: median 4.6 min, p90 5.2, max 29.2; epoch start -> proven: median 43.0 min, max 67.6
+  prune 2026-10-14 02:51: removed checkpoints span epochs [137, 138] (2026-10-14 01:32 .. 2026-10-14 02:47); deadline 2026-10-14 02:49; last proposal before 2026-10-14 02:47; last proof before 2026-10-14 01:36
+== sepolia 0x1f435a7F2dA358caF887A470FAeEE7d5D5f4eFBA
+period: L1 11969816..12182354 (2026-10-22 13:24 .. 2026-11-21 14:15 UTC), fetched to head 12182354
+proposals 35925, slots spanned 36044, slots with a checkpoint 35925, missed 119 (0.33%)
+longest runs of empty slots: [(29, '2026-10-27 07:56'), (4, '2026-11-04 21:56'), (3, '2026-11-02 11:25'), (3, '2026-10-25 19:24'), (2, '2026-11-19 17:02')]
+sequence anomalies (proposal not tip+1): 0
+prunes: 1
+  2026-10-25 19:27 L1 11992935 proven=3822 pending=3886 removed 64 checkpoints (replayed tip 3886, replayed proven 3822) tx 0xf752316b70da0f5feda773b589919b08aa1bd809ec2e4152da6aaab35914cdd4
+invalidations: 0
+proof submissions 1336, distinct proven-to checkpoints 1147
+first proof after its epoch's end: median 4.6 min, p90 5.6, max 15.8, min -33.4
+first proof after its last checkpoint landed: median 5.8 min, p90 6.8, max 38.0, min 2.2
+example proof tx 0x26cd7a22778b9fa055a7959e1a601621fe3d0ef8af499367ae81681d989ebd56 2026-11-06 21:23 to checkpoint 18244
+example proposal tx 0x84b360dd3049f312dc5a40a9325e7967dfc8c29a29c4f4959f563b472efbfee1 2026-11-06 14:21 checkpoint 17899
+epochs fully proven 1124; epoch end -> proven: median 4.6 min, p90 5.8, max 15.8; epoch start -> proven: median 43.0 min, max 54.2
+  prune 2026-10-25 19:27: removed checkpoints span epochs [123, 124] (2026-10-25 18:07 .. 2026-10-25 19:23); deadline 2026-10-25 19:24; last proposal before 2026-10-25 19:23; last proof before 2026-10-25 18:24

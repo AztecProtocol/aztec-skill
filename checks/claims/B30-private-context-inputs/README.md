@@ -1,0 +1,3 @@
+B30: library code cannot read PrivateContext.inputs directly (fail_direct must fail: cd fail_direct && nargo check), but can read the protocol nullifier through the pub finish() on a copy of the context (ws: aztec compile --package inputs_probe; aztec-nargo test --oracle-resolver http://127.0.0.1:8453 --package inputs_probe_tests, own TXE).
+
+Backs, in the skill body (`skills/aztec-v6/references/full-skill.md`): §16.3 "Transaction authorisation: what a signature binds, replay, cancel and fee bump". It only partly confirmed the claim it was written for, so no claim in the skill rests on it alone.

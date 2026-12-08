@@ -1,0 +1,5 @@
+{
+  "name": "aztec-v6",
+  "version": "0.1.0",
+  "description": "Use for Aztec v6 app, wallet, FPC, and library design, development, review, or debugging. Covers Aztec.nr, notes, nullifiers, authwits, accounts, PXE, TXE, aztec.js, L1 bridges, and Noir in Aztec."
+}

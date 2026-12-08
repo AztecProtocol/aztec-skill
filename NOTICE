@@ -1,0 +1,18 @@
+Aztec v6 Skill
+Copyright 2026 Aztec Foundation
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository includes data derived from a third-party project:
+
+checks/claims/B26-groth16-in-contract/contract/src/key1.nr,
+checks/claims/B26-groth16-in-contract/vectors.json
+  A test verification key and test vectors generated from the
+  fixtures/multiplier test data and test vectors of groth16-verifier v0.1.0,
+  https://github.com/iAmMichaelConnor/groth16-verifier, Apache-2.0.
+  groth16-verifier, Copyright 2026 Michael Connor. Test data only.
+
+Build checks B13, B14 and B15 use the PrivateFPC from
+alejoamiras/ecosystem-tooling (MIT License). It is not included in this
+repository: checks/claims/fetch-private-fee-juice.sh downloads it at a
+pinned commit when those checks are run.

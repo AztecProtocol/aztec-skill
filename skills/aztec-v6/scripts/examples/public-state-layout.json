@@ -1,0 +1,208 @@
+{
+  "_comment": [
+    "type: Noir type of the member (bool, u8..u128, i8..i64, Field, AztecAddress, EthAddress); or give bits / fields.",
+    "mutability: 'mutable' (default) or 'immutable' (set once by the initializer, or never).",
+    "scope: '' (default) for plain storage; name a Map or array to group its value's members (they cannot merge across scopes).",
+    "functions: kind = public | private | initializer | utility; calls = expected relative call count; actor = key in 'actors'.",
+    "actors: relative price sensitivity (retail users 1.0; an admin who cares little about fees 0.1; the deployer 0.01).",
+    "gas: override any constant from DEFAULT_GAS, e.g. FEE_PER_DA_GAS, PRIVATE_GATE_WEIGHT, NULLIFIEREXISTS=0 for read_unsafe.",
+    "gas.ALLOW_HASHED_MUTABLE=1 opts into hashed groups that can be rewritten; off by default because a write between a sender's anchor block and inclusion reverts their tx."
+  ],
+  "actors": {
+    "retail": 1.0,
+    "admin": 0.1,
+    "deployer": 0.01
+  },
+  "gas": {
+    "FEE_PER_DA_GAS": 0.0,
+    "PRIVATE_GATE_WEIGHT": 0.0
+  },
+  "variables": [
+    {
+      "name": "admin",
+      "type": "AztecAddress"
+    },
+    {
+      "name": "minter",
+      "type": "AztecAddress"
+    },
+    {
+      "name": "paused",
+      "type": "bool"
+    },
+    {
+      "name": "fee_bps",
+      "type": "u16"
+    },
+    {
+      "name": "total_supply",
+      "type": "u128"
+    },
+    {
+      "name": "max_supply",
+      "type": "u128",
+      "mutability": "immutable"
+    },
+    {
+      "name": "decimals",
+      "type": "u8",
+      "mutability": "immutable"
+    },
+    {
+      "name": "name",
+      "type": "Field",
+      "mutability": "immutable"
+    },
+    {
+      "name": "symbol",
+      "type": "Field",
+      "mutability": "immutable"
+    },
+    {
+      "name": "fee_recipient",
+      "type": "AztecAddress"
+    },
+    {
+      "name": "balances.value",
+      "type": "u128",
+      "scope": "balances"
+    },
+    {
+      "name": "balances.locked_until",
+      "type": "u64",
+      "scope": "balances"
+    },
+    {
+      "name": "balances.frozen",
+      "type": "bool",
+      "scope": "balances"
+    }
+  ],
+  "functions": [
+    {
+      "name": "constructor",
+      "kind": "initializer",
+      "calls": 1,
+      "actor": "deployer",
+      "writes": [
+        "*"
+      ]
+    },
+    {
+      "name": "transfer_public",
+      "kind": "public",
+      "calls": 100000,
+      "actor": "retail",
+      "reads": [
+        "paused",
+        "fee_bps",
+        "fee_recipient",
+        "balances.frozen",
+        "balances.locked_until"
+      ],
+      "writes": [
+        "balances.value"
+      ]
+    },
+    {
+      "name": "mint_public",
+      "kind": "public",
+      "calls": 500,
+      "actor": "admin",
+      "reads": [
+        "minter",
+        "paused",
+        "max_supply",
+        "decimals"
+      ],
+      "writes": [
+        "total_supply",
+        "balances.value"
+      ]
+    },
+    {
+      "name": "burn_public",
+      "kind": "public",
+      "calls": 2000,
+      "actor": "retail",
+      "reads": [
+        "paused"
+      ],
+      "writes": [
+        "total_supply",
+        "balances.value"
+      ]
+    },
+    {
+      "name": "set_fee",
+      "kind": "public",
+      "calls": 5,
+      "actor": "admin",
+      "reads": [
+        "admin"
+      ],
+      "writes": [
+        "fee_bps",
+        "fee_recipient"
+      ]
+    },
+    {
+      "name": "set_paused",
+      "kind": "public",
+      "calls": 3,
+      "actor": "admin",
+      "reads": [
+        "admin"
+      ],
+      "writes": [
+        "paused"
+      ]
+    },
+    {
+      "name": "set_minter",
+      "kind": "public",
+      "calls": 2,
+      "actor": "admin",
+      "reads": [
+        "admin"
+      ],
+      "writes": [
+        "minter"
+      ]
+    },
+    {
+      "name": "freeze_account",
+      "kind": "public",
+      "calls": 20,
+      "actor": "admin",
+      "reads": [
+        "admin"
+      ],
+      "writes": [
+        "balances.frozen"
+      ]
+    },
+    {
+      "name": "lock_account",
+      "kind": "public",
+      "calls": 200,
+      "actor": "retail",
+      "reads": [],
+      "writes": [
+        "balances.locked_until"
+      ]
+    },
+    {
+      "name": "private_metadata_check",
+      "kind": "private",
+      "calls": 50000,
+      "actor": "retail",
+      "reads": [
+        "decimals",
+        "name",
+        "symbol",
+        "max_supply"
+      ]
+    }
+  ]
+}

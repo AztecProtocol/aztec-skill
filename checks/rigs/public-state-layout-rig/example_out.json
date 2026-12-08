@@ -1,0 +1,330 @@
+{
+  "optimal": {
+    "method": "top:exact(n=9), balances:exact(n=3)",
+    "objective": 4086668065.0400004,
+    "weighted_total": {
+      "l2": 4086668065.0400004,
+      "da": 6675431.359999999,
+      "gates": 365600000.0
+    },
+    "cells": [
+      {
+        "mode": "RAW_M",
+        "scope": "",
+        "members": [
+          "admin"
+        ],
+        "bits": 254,
+        "fields": 1
+      },
+      {
+        "mode": "RAW_M",
+        "scope": "",
+        "members": [
+          "minter"
+        ],
+        "bits": 254,
+        "fields": 1
+      },
+      {
+        "mode": "RAW_M",
+        "scope": "",
+        "members": [
+          "paused",
+          "fee_bps"
+        ],
+        "bits": 17,
+        "fields": 1
+      },
+      {
+        "mode": "RAW_M",
+        "scope": "",
+        "members": [
+          "fee_recipient"
+        ],
+        "bits": 254,
+        "fields": 1
+      },
+      {
+        "mode": "RAW_M",
+        "scope": "",
+        "members": [
+          "total_supply"
+        ],
+        "bits": 128,
+        "fields": 1
+      },
+      {
+        "mode": "RAW_I",
+        "scope": "",
+        "members": [
+          "max_supply",
+          "decimals"
+        ],
+        "bits": 136,
+        "fields": 1
+      },
+      {
+        "mode": "IMM",
+        "scope": "",
+        "members": [
+          "name",
+          "symbol"
+        ],
+        "bits": 508,
+        "fields": 2
+      },
+      {
+        "mode": "RAW_M",
+        "scope": "balances",
+        "members": [
+          "balances.value"
+        ],
+        "bits": 128,
+        "fields": 1
+      },
+      {
+        "mode": "RAW_M",
+        "scope": "balances",
+        "members": [
+          "balances.locked_until",
+          "balances.frozen"
+        ],
+        "bits": 65,
+        "fields": 1
+      }
+    ],
+    "per_function": {
+      "constructor": {
+        "l2": 333254.0,
+        "da": 736.0,
+        "gates": 0.0
+      },
+      "transfer_public": {
+        "l2": 39375.0,
+        "da": 64.0,
+        "gates": 0.0
+      },
+      "mint_public": {
+        "l2": 73754.0,
+        "da": 128.0,
+        "gates": 0.0
+      },
+      "burn_public": {
+        "l2": 69090.0,
+        "da": 128.0,
+        "gates": 0.0
+      },
+      "set_fee": {
+        "l2": 71095.0,
+        "da": 128.0,
+        "gates": 0.0
+      },
+      "set_paused": {
+        "l2": 37580.0,
+        "da": 64.0,
+        "gates": 0.0
+      },
+      "set_minter": {
+        "l2": 35255.0,
+        "da": 64.0,
+        "gates": 0.0
+      },
+      "freeze_account": {
+        "l2": 37580.0,
+        "da": 64.0,
+        "gates": 0.0
+      },
+      "lock_account": {
+        "l2": 35840.0,
+        "da": 64.0,
+        "gates": 0.0
+      },
+      "private_metadata_check": {
+        "l2": 0.0,
+        "da": 0.0,
+        "gates": 7312.0
+      }
+    }
+  },
+  "naive": {
+    "method": "naive",
+    "objective": 4369662256.49,
+    "weighted_total": {
+      "l2": 4369662256.49,
+      "da": 6675436.159999999,
+      "gates": 642200000.0
+    },
+    "cells": [
+      {
+        "mode": "RAW_M",
+        "scope": "",
+        "members": [
+          "admin"
+        ],
+        "bits": 254,
+        "fields": 1
+      },
+      {
+        "mode": "RAW_M",
+        "scope": "",
+        "members": [
+          "minter"
+        ],
+        "bits": 254,
+        "fields": 1
+      },
+      {
+        "mode": "RAW_M",
+        "scope": "",
+        "members": [
+          "paused"
+        ],
+        "bits": 1,
+        "fields": 1
+      },
+      {
+        "mode": "RAW_M",
+        "scope": "",
+        "members": [
+          "fee_bps"
+        ],
+        "bits": 16,
+        "fields": 1
+      },
+      {
+        "mode": "RAW_M",
+        "scope": "",
+        "members": [
+          "total_supply"
+        ],
+        "bits": 128,
+        "fields": 1
+      },
+      {
+        "mode": "RAW_I",
+        "scope": "",
+        "members": [
+          "max_supply"
+        ],
+        "bits": 128,
+        "fields": 1
+      },
+      {
+        "mode": "RAW_I",
+        "scope": "",
+        "members": [
+          "decimals"
+        ],
+        "bits": 8,
+        "fields": 1
+      },
+      {
+        "mode": "RAW_I",
+        "scope": "",
+        "members": [
+          "name"
+        ],
+        "bits": 254,
+        "fields": 1
+      },
+      {
+        "mode": "RAW_I",
+        "scope": "",
+        "members": [
+          "symbol"
+        ],
+        "bits": 254,
+        "fields": 1
+      },
+      {
+        "mode": "RAW_M",
+        "scope": "",
+        "members": [
+          "fee_recipient"
+        ],
+        "bits": 254,
+        "fields": 1
+      },
+      {
+        "mode": "RAW_M",
+        "scope": "balances",
+        "members": [
+          "balances.value"
+        ],
+        "bits": 128,
+        "fields": 1
+      },
+      {
+        "mode": "RAW_M",
+        "scope": "balances",
+        "members": [
+          "balances.locked_until"
+        ],
+        "bits": 64,
+        "fields": 1
+      },
+      {
+        "mode": "RAW_M",
+        "scope": "balances",
+        "members": [
+          "balances.frozen"
+        ],
+        "bits": 1,
+        "fields": 1
+      }
+    ],
+    "per_function": {
+      "constructor": {
+        "l2": 693399.0,
+        "da": 1216.0,
+        "gates": 0.0
+      },
+      "transfer_public": {
+        "l2": 42215.0,
+        "da": 64.0,
+        "gates": 0.0
+      },
+      "mint_public": {
+        "l2": 75796.0,
+        "da": 128.0,
+        "gates": 0.0
+      },
+      "burn_public": {
+        "l2": 68770.0,
+        "da": 128.0,
+        "gates": 0.0
+      },
+      "set_fee": {
+        "l2": 68770.0,
+        "da": 128.0,
+        "gates": 0.0
+      },
+      "set_paused": {
+        "l2": 35255.0,
+        "da": 64.0,
+        "gates": 0.0
+      },
+      "set_minter": {
+        "l2": 35255.0,
+        "da": 64.0,
+        "gates": 0.0
+      },
+      "freeze_account": {
+        "l2": 35255.0,
+        "da": 64.0,
+        "gates": 0.0
+      },
+      "lock_account": {
+        "l2": 33515.0,
+        "da": 64.0,
+        "gates": 0.0
+      },
+      "private_metadata_check": {
+        "l2": 0.0,
+        "da": 0.0,
+        "gates": 12844.0
+      }
+    }
+  }
+}

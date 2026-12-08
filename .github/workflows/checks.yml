@@ -1,0 +1,145 @@
+# The repository's checks, on every pull request and every push to main.
+#
+# - checks: tools/check-all.sh --ci (standard-library Python, plus ruff at the version pinned below). On a pull
+#   request it also requires that skill text the pull request removes is moved, not lost, or is listed under a
+#   "Deliberate cuts" heading in the pull request description (CONTRIBUTING.md says how), and checks the pins of
+#   the bibliography entries and citations it changes (tools/bibliography/check_pins.py --fetch --changed-since).
+# - packaging: `claude plugin validate --strict .` on the marketplace; a Codex install of the plugin from this
+#   checkout into a throwaway home, which must list the aztec-v6 skill and not the maintainer skill; and a Gemini
+#   CLI install of skills/aztec-v6 (Gemini reads Agent Skills folders directly). None of them needs a login.
+#
+# No path filter: a required check that is filtered out never reports, and then blocks the pull request.
+# The claim checks in checks/ need the Aztec toolchain and a local network, so they are run by hand
+# (checks/README.md), not here.
+name: checks
+
+on:
+  pull_request:
+    # edited: re-run when the description changes, since it may list deliberate cuts.
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  RUFF_VERSION: "0.17.6"
+  CLAUDE_CODE_VERSION: "2.1.337"
+  CODEX_VERSION: "0.174.0"
+  GEMINI_CLI_VERSION: "0.72.0"
+
+jobs:
+  checks:
+    name: Repository checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # moved-not-lost diffs against the base branch
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install ruff
+        run: python -m pip install "ruff==${RUFF_VERSION}"
+
+      - name: Save the pull request description
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: printf '%s\n' "$PR_BODY" | tr -d '\r' > "$RUNNER_TEMP/pull-request-description.md"
+
+      - name: Run the checks
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            bash tools/check-all.sh --ci --base "origin/$BASE_REF" --cuts "$RUNNER_TEMP/pull-request-description.md"
+          else
+            bash tools/check-all.sh --ci
+          fi
+
+      # Online pin check, only for what the pull request changes: the bibliography entries it adds or edits and the
+      # citations it adds, each read at its pinned commit (a change to pins.py or registry.json checks everything).
+      # It exits at once when the pull request touches neither. The full check runs weekly in links.yml.
+      - name: Restore the bibliography pin cache
+        if: github.event_name == 'pull_request'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/bibliography
+          key: bibliography-pins-${{ github.run_id }}
+          restore-keys: bibliography-pins-
+
+      - name: Check the pins of changed citations
+        if: github.event_name == 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BIBLIOGRAPHY_CACHE_DIR: .cache/bibliography
+          BASE_REF: ${{ github.base_ref }}
+        run: python3 tools/bibliography/check_pins.py --fetch --changed-since "origin/$BASE_REF"
+
+  packaging:
+    name: Plugin packaging (Claude Code, Codex, Gemini CLI)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+
+      - name: Install the Claude Code, Codex and Gemini CLIs
+        run: |
+          for attempt in 1 2 3; do
+            npm install --global --no-audit --no-fund \
+              "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" "@openai/codex@${CODEX_VERSION}" \
+              "@google/gemini-cli@${GEMINI_CLI_VERSION}" && break
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            echo "npm install failed (attempt $attempt); retrying in 15 s"; sleep 15
+          done
+          claude --version
+          codex --version
+          gemini --version
+
+      - name: Validate the marketplace and plugin (Claude Code)
+        env:
+          CLAUDE_CONFIG_DIR: ${{ runner.temp }}/claude-home
+        run: claude plugin validate --strict .
+
+      - name: Install the plugin in Codex and check the skill is listed
+        env:
+          CODEX_HOME: ${{ runner.temp }}/codex-home
+        run: |
+          mkdir -p "$CODEX_HOME"
+          codex plugin marketplace add "$GITHUB_WORKSPACE"
+          codex plugin add aztec-v6@aztec-v6-skill
+          codex plugin list
+          # Run outside the checkout, so the repository's own .agents/skills links are not picked up.
+          cd "$RUNNER_TEMP"
+          codex debug prompt-input > prompt-input.txt
+          grep -q -- '- aztec-v6:aztec-v6:' prompt-input.txt || { echo "the aztec-v6 skill is not listed"; exit 1; }
+          if grep -q 'aztec-v6-maintainer' prompt-input.txt; then echo "the maintainer skill must not ship in the plugin"; exit 1; fi
+          echo "Codex lists the aztec-v6 skill, and not the maintainer skill"
+
+      - name: Install the skill in the Gemini CLI and check it is listed
+        env:
+          HOME: ${{ runner.temp }}/gemini-home
+        run: |
+          mkdir -p "$HOME"
+          cd "$RUNNER_TEMP"
+          gemini skills install "$GITHUB_WORKSPACE/skills/aztec-v6" --consent < /dev/null
+          gemini skills list < /dev/null | tee skills-list.txt
+          grep -q '^aztec-v6 \[Enabled\]' skills-list.txt || { echo "the aztec-v6 skill is not listed"; exit 1; }

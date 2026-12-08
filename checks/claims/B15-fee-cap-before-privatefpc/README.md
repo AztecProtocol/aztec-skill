@@ -1,0 +1,3 @@
+B15 (first fetch and compile the PrivateFPC: ../fetch-private-fee-juice.sh, then aztec compile in ../_vendor/private-fee-juice): an app contract in front of the PrivateFPC caps the declared fee (gas_limits.compute_fee(max_fees_per_gas)) before pay_fee. TXE: aztec compile --package capped_sponsor (target/ also needs ../_vendor/private-fee-juice/target/private_contract-PrivateFPC.json, copied with an old mtime); aztec-nargo test --oracle-resolver http://127.0.0.1:8453 --package capped_sponsor_tests. Local network: ../_harness/run.sh check.mjs
+
+Backs, in the skill body (`skills/aztec-v6/references/full-skill.md`): §10.9 "An app contract in front of the wFJ FPC: choosing whose fee to pay, and fees in other tokens"; §10.8 "Writing or running an FPC".

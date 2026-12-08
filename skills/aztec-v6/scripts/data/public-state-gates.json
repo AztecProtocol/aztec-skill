@@ -1,0 +1,56 @@
+{
+  "nargo": "nargo version = 1.0.0-beta.22",
+  "bb": "5.0.0-nightly.20260710",
+  "programs": {
+    "baseline": {
+      "circuit_size": 19,
+      "acir_opcodes": 1,
+      "marginal": 0
+    },
+    "hash1": {
+      "circuit_size": 94,
+      "acir_opcodes": 4,
+      "marginal": 75
+    },
+    "hash2": {
+      "circuit_size": 94,
+      "acir_opcodes": 4,
+      "marginal": 75
+    },
+    "hash3": {
+      "circuit_size": 93,
+      "acir_opcodes": 3,
+      "marginal": 74
+    },
+    "hash4": {
+      "circuit_size": 167,
+      "acir_opcodes": 5,
+      "marginal": 148
+    },
+    "hash6": {
+      "circuit_size": 169,
+      "acir_opcodes": 7,
+      "marginal": 150
+    },
+    "hash9": {
+      "circuit_size": 245,
+      "acir_opcodes": 11,
+      "marginal": 226
+    },
+    "merkle40": {
+      "circuit_size": 3155,
+      "acir_opcodes": 245,
+      "marginal": 3136
+    },
+    "address": {
+      "circuit_size": 4045,
+      "acir_opcodes": 33,
+      "marginal": 4026
+    },
+    "address_plus_hash3": {
+      "circuit_size": 4119,
+      "acir_opcodes": 35,
+      "marginal": 4100
+    }
+  }
+}

@@ -1,0 +1,381 @@
+{
+  "nodeInfo": {
+    "version": "6.0.0"
+  },
+  "classes": {
+    "ForwarderSmall": {
+      "packedBytecodeBytes": 2980,
+      "packedBytecodeFields31": 97
+    },
+    "ForwarderBig": {
+      "packedBytecodeBytes": 4225,
+      "packedBytecodeFields31": 137
+    }
+  },
+  "cases": [
+    {
+      "label": "a: Token.transfer_in_public (Schnorr account, public only)",
+      "simulated": {
+        "totalGas": {
+          "l2Gas": 670079,
+          "daGas": 256
+        },
+        "billedGas": {
+          "l2Gas": 670079,
+          "daGas": 256
+        },
+        "publicGas": {
+          "l2Gas": 79279,
+          "daGas": 128
+        },
+        "teardownGas": {
+          "l2Gas": 0,
+          "daGas": 0
+        }
+      },
+      "sent": {
+        "status": "proven",
+        "transactionFee": "582487077214800000",
+        "blockFeePerL2Gas": "869281200000",
+        "blockFeePerDaGas": "0",
+        "impliedMana": "670079"
+      }
+    },
+    {
+      "label": "a2: Token.transfer_in_public again",
+      "simulated": {
+        "totalGas": {
+          "l2Gas": 670079,
+          "daGas": 256
+        },
+        "billedGas": {
+          "l2Gas": 670079,
+          "daGas": 256
+        },
+        "publicGas": {
+          "l2Gas": 79279,
+          "daGas": 128
+        },
+        "teardownGas": {
+          "l2Gas": 0,
+          "daGas": 0
+        }
+      },
+      "sent": {
+        "status": "proven",
+        "transactionFee": "582487077214800000",
+        "blockFeePerL2Gas": "869281200000",
+        "blockFeePerDaGas": "0",
+        "impliedMana": "670079"
+      }
+    },
+    {
+      "label": "b: ForwarderSmall first deploy (class + instance + public init)",
+      "simulated": {
+        "totalGas": {
+          "l2Gas": 912713,
+          "daGas": 4256
+        },
+        "billedGas": {
+          "l2Gas": 912713,
+          "daGas": 4256
+        },
+        "publicGas": {
+          "l2Gas": 184813,
+          "daGas": 224
+        },
+        "teardownGas": {
+          "l2Gas": 0,
+          "daGas": 0
+        }
+      },
+      "sent": {
+        "status": "proven",
+        "transactionFee": "793404251895600000",
+        "blockFeePerL2Gas": "869281200000",
+        "blockFeePerDaGas": "0",
+        "impliedMana": "912713"
+      }
+    },
+    {
+      "label": "c: ForwarderSmall second instance (class already published)",
+      "simulated": {
+        "totalGas": {
+          "l2Gas": 808913,
+          "daGas": 896
+        },
+        "billedGas": {
+          "l2Gas": 808913,
+          "daGas": 896
+        },
+        "publicGas": {
+          "l2Gas": 184813,
+          "daGas": 224
+        },
+        "teardownGas": {
+          "l2Gas": 0,
+          "daGas": 0
+        }
+      },
+      "sent": {
+        "status": "proven",
+        "transactionFee": "98454823512500000",
+        "blockFeePerL2Gas": "121712500000",
+        "blockFeePerDaGas": "0",
+        "impliedMana": "808913"
+      }
+    },
+    {
+      "label": "e: ForwarderSmall.forward on an existing instance",
+      "simulated": {
+        "totalGas": {
+          "l2Gas": 689003,
+          "daGas": 256
+        },
+        "billedGas": {
+          "l2Gas": 689003,
+          "daGas": 256
+        },
+        "publicGas": {
+          "l2Gas": 98203,
+          "daGas": 128
+        },
+        "teardownGas": {
+          "l2Gas": 0,
+          "daGas": 0
+        }
+      },
+      "sent": {
+        "status": "proven",
+        "transactionFee": "83860277637500000",
+        "blockFeePerL2Gas": "121712500000",
+        "blockFeePerDaGas": "0",
+        "impliedMana": "689003"
+      }
+    },
+    {
+      "label": "e2: ForwarderSmall.forward again",
+      "simulated": {
+        "totalGas": {
+          "l2Gas": 689003,
+          "daGas": 256
+        },
+        "billedGas": {
+          "l2Gas": 689003,
+          "daGas": 256
+        },
+        "publicGas": {
+          "l2Gas": 98203,
+          "daGas": 128
+        },
+        "teardownGas": {
+          "l2Gas": 0,
+          "daGas": 0
+        }
+      },
+      "sent": {
+        "status": "proven",
+        "transactionFee": "83860277637500000",
+        "blockFeePerL2Gas": "121712500000",
+        "blockFeePerDaGas": "0",
+        "impliedMana": "689003"
+      }
+    },
+    {
+      "label": "d: ForwarderSmall deploy + first forward in one BatchCall",
+      "simulated": {
+        "totalGas": {
+          "l2Gas": 927116,
+          "daGas": 1024
+        },
+        "billedGas": {
+          "l2Gas": 927116,
+          "daGas": 1024
+        },
+        "publicGas": {
+          "l2Gas": 283016,
+          "daGas": 352
+        },
+        "teardownGas": {
+          "l2Gas": 0,
+          "daGas": 0
+        }
+      },
+      "sent": {
+        "status": "proven",
+        "transactionFee": "30176791395600000",
+        "blockFeePerL2Gas": "32549100000",
+        "blockFeePerDaGas": "0",
+        "impliedMana": "927116"
+      }
+    },
+    {
+      "label": "b: ForwarderBig first deploy (class + instance + public init)",
+      "simulated": {
+        "totalGas": {
+          "l2Gas": 1010888,
+          "daGas": 5696
+        },
+        "billedGas": {
+          "l2Gas": 1010888,
+          "daGas": 5696
+        },
+        "publicGas": {
+          "l2Gas": 282988,
+          "daGas": 384
+        },
+        "teardownGas": {
+          "l2Gas": 0,
+          "daGas": 0
+        }
+      },
+      "sent": {
+        "status": "proven",
+        "transactionFee": "32903494600800000",
+        "blockFeePerL2Gas": "32549100000",
+        "blockFeePerDaGas": "0",
+        "impliedMana": "1010888"
+      }
+    },
+    {
+      "label": "c: ForwarderBig second instance (class already published)",
+      "simulated": {
+        "totalGas": {
+          "l2Gas": 907088,
+          "daGas": 1056
+        },
+        "billedGas": {
+          "l2Gas": 907088,
+          "daGas": 1056
+        },
+        "publicGas": {
+          "l2Gas": 282988,
+          "daGas": 384
+        },
+        "teardownGas": {
+          "l2Gas": 0,
+          "daGas": 0
+        }
+      },
+      "sent": {
+        "status": "proven",
+        "transactionFee": "29524898020800000",
+        "blockFeePerL2Gas": "32549100000",
+        "blockFeePerDaGas": "0",
+        "impliedMana": "907088"
+      }
+    },
+    {
+      "label": "e: ForwarderBig.forward on an existing instance",
+      "simulated": {
+        "totalGas": {
+          "l2Gas": 693533,
+          "daGas": 256
+        },
+        "billedGas": {
+          "l2Gas": 693533,
+          "daGas": 256
+        },
+        "publicGas": {
+          "l2Gas": 102733,
+          "daGas": 128
+        },
+        "teardownGas": {
+          "l2Gas": 0,
+          "daGas": 0
+        }
+      },
+      "sent": {
+        "status": "proven",
+        "transactionFee": "22573874970300000",
+        "blockFeePerL2Gas": "32549100000",
+        "blockFeePerDaGas": "0",
+        "impliedMana": "693533"
+      }
+    },
+    {
+      "label": "e2: ForwarderBig.forward again",
+      "simulated": {
+        "totalGas": {
+          "l2Gas": 693533,
+          "daGas": 256
+        },
+        "billedGas": {
+          "l2Gas": 693533,
+          "daGas": 256
+        },
+        "publicGas": {
+          "l2Gas": 102733,
+          "daGas": 128
+        },
+        "teardownGas": {
+          "l2Gas": 0,
+          "daGas": 0
+        }
+      },
+      "sent": {
+        "status": "proven",
+        "transactionFee": "6006619959700000",
+        "blockFeePerL2Gas": "8660900000",
+        "blockFeePerDaGas": "0",
+        "impliedMana": "693533"
+      }
+    },
+    {
+      "label": "d: ForwarderBig deploy + first forward in one BatchCall",
+      "simulated": {
+        "totalGas": {
+          "l2Gas": 1029821,
+          "daGas": 1184
+        },
+        "billedGas": {
+          "l2Gas": 1029821,
+          "daGas": 1184
+        },
+        "publicGas": {
+          "l2Gas": 385721,
+          "daGas": 512
+        },
+        "teardownGas": {
+          "l2Gas": 0,
+          "daGas": 0
+        }
+      },
+      "sent": {
+        "status": "proven",
+        "transactionFee": "8919176698900000",
+        "blockFeePerL2Gas": "8660900000",
+        "blockFeePerDaGas": "0",
+        "impliedMana": "1029821"
+      }
+    },
+    {
+      "label": "e3: ForwarderBig.refund on an existing instance",
+      "simulated": {
+        "totalGas": {
+          "l2Gas": 693614,
+          "daGas": 256
+        },
+        "billedGas": {
+          "l2Gas": 693614,
+          "daGas": 256
+        },
+        "publicGas": {
+          "l2Gas": 102814,
+          "daGas": 128
+        },
+        "teardownGas": {
+          "l2Gas": 0,
+          "daGas": 0
+        }
+      },
+      "sent": {
+        "status": "proven",
+        "transactionFee": "6007321492600000",
+        "blockFeePerL2Gas": "8660900000",
+        "blockFeePerDaGas": "0",
+        "impliedMana": "693614"
+      }
+    }
+  ]
+}

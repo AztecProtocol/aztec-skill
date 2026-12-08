@@ -1,0 +1,26 @@
+[
+  {
+    "label": "initializerless Schnorr, own Fee Juice",
+    "billed": {
+      "daGas": 192,
+      "l2Gas": 670079
+    },
+    "impliedMana": "670079"
+  },
+  {
+    "label": "initializerless Schnorr, SponsoredFPC",
+    "billed": {
+      "daGas": 192,
+      "l2Gas": 670079
+    },
+    "impliedMana": "670079"
+  },
+  {
+    "label": "classic Schnorr, SponsoredFPC",
+    "billed": {
+      "daGas": 256,
+      "l2Gas": 670079
+    },
+    "impliedMana": "670079"
+  }
+]

@@ -1,0 +1,590 @@
+{
+  "nargo": "nargo version = 1.0.0-beta.22",
+  "variants": {
+    "flags3": {
+      "types": [
+        "bool",
+        "bool",
+        "bool"
+      ],
+      "bits": 3,
+      "route": "u128",
+      "unpack_gas": 1038,
+      "pack_gas": 882,
+      "unpack_ops": {
+        "SET": 16,
+        "CALLDATACOPY": 1,
+        "MOV": 16,
+        "ADD": 6,
+        "INTERNALCALL": 2,
+        "RETURN": 1,
+        "JUMP": 1,
+        "LT": 3,
+        "JUMPI": 3,
+        "INTERNALRETURN": 2,
+        "CAST": 9,
+        "EQ": 3,
+        "SHR": 2
+      },
+      "pack_ops": {
+        "SET": 15,
+        "CALLDATACOPY": 1,
+        "CAST": 7,
+        "MOV": 14,
+        "INTERNALCALL": 2,
+        "ADD": 6,
+        "RETURN": 1,
+        "LT": 3,
+        "JUMPI": 3,
+        "SHL": 2,
+        "OR": 2,
+        "INTERNALRETURN": 2,
+        "JUMP": 1
+      },
+      "derive_unpack_gas": 579,
+      "derive_pack_gas": 558
+    },
+    "bool_u8": {
+      "types": [
+        "bool",
+        "u8"
+      ],
+      "bits": 9,
+      "route": "u128",
+      "unpack_gas": 768,
+      "pack_gas": 636,
+      "unpack_ops": {
+        "SET": 14,
+        "CALLDATACOPY": 1,
+        "MOV": 14,
+        "ADD": 6,
+        "INTERNALCALL": 2,
+        "RETURN": 1,
+        "JUMP": 1,
+        "LT": 2,
+        "JUMPI": 2,
+        "INTERNALRETURN": 2,
+        "CAST": 8,
+        "EQ": 1,
+        "SHR": 1
+      },
+      "pack_ops": {
+        "SET": 13,
+        "CALLDATACOPY": 1,
+        "CAST": 5,
+        "MOV": 12,
+        "INTERNALCALL": 2,
+        "ADD": 6,
+        "RETURN": 1,
+        "LT": 2,
+        "JUMPI": 2,
+        "SHL": 1,
+        "OR": 1,
+        "INTERNALRETURN": 2,
+        "JUMP": 1
+      },
+      "derive_unpack_gas": 516,
+      "derive_pack_gas": 477
+    },
+    "u8_u16_u32": {
+      "types": [
+        "u8",
+        "u16",
+        "u32"
+      ],
+      "bits": 56,
+      "route": "u128",
+      "unpack_gas": 1074,
+      "pack_gas": 882,
+      "unpack_ops": {
+        "SET": 16,
+        "CALLDATACOPY": 1,
+        "MOV": 16,
+        "ADD": 6,
+        "INTERNALCALL": 2,
+        "RETURN": 1,
+        "JUMP": 1,
+        "LT": 3,
+        "JUMPI": 3,
+        "INTERNALRETURN": 2,
+        "CAST": 12,
+        "SHR": 2
+      },
+      "pack_ops": {
+        "SET": 15,
+        "CALLDATACOPY": 1,
+        "CAST": 7,
+        "MOV": 14,
+        "INTERNALCALL": 2,
+        "ADD": 6,
+        "RETURN": 1,
+        "LT": 3,
+        "JUMPI": 3,
+        "SHL": 2,
+        "OR": 2,
+        "INTERNALRETURN": 2,
+        "JUMP": 1
+      },
+      "derive_unpack_gas": 798,
+      "derive_pack_gas": 558
+    },
+    "mixed5": {
+      "types": [
+        "bool",
+        "u8",
+        "u16",
+        "u32",
+        "u64"
+      ],
+      "bits": 121,
+      "route": "u128",
+      "unpack_gas": 1671,
+      "pack_gas": 1332,
+      "unpack_ops": {
+        "SET": 20,
+        "CALLDATACOPY": 1,
+        "MOV": 21,
+        "ADD": 6,
+        "INTERNALCALL": 2,
+        "RETURN": 1,
+        "JUMP": 1,
+        "LT": 5,
+        "JUMPI": 5,
+        "INTERNALRETURN": 2,
+        "CAST": 17,
+        "EQ": 1,
+        "SHR": 4
+      },
+      "pack_ops": {
+        "SET": 19,
+        "CALLDATACOPY": 1,
+        "CAST": 11,
+        "MOV": 16,
+        "INTERNALCALL": 2,
+        "ADD": 6,
+        "RETURN": 1,
+        "LT": 5,
+        "JUMPI": 5,
+        "SHL": 4,
+        "OR": 4,
+        "INTERNALRETURN": 2,
+        "JUMP": 1
+      },
+      "derive_unpack_gas": 1188,
+      "derive_pack_gas": 720
+    },
+    "u32x4": {
+      "types": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "bits": 128,
+      "route": "u128",
+      "unpack_gas": 1389,
+      "pack_gas": 1086,
+      "unpack_ops": {
+        "SET": 18,
+        "CALLDATACOPY": 1,
+        "MOV": 19,
+        "ADD": 6,
+        "INTERNALCALL": 2,
+        "RETURN": 1,
+        "JUMP": 1,
+        "LT": 4,
+        "JUMPI": 4,
+        "INTERNALRETURN": 2,
+        "CAST": 15,
+        "SHR": 3
+      },
+      "pack_ops": {
+        "SET": 17,
+        "CALLDATACOPY": 1,
+        "CAST": 9,
+        "MOV": 14,
+        "INTERNALCALL": 2,
+        "ADD": 6,
+        "RETURN": 1,
+        "LT": 4,
+        "JUMPI": 4,
+        "SHL": 3,
+        "OR": 3,
+        "INTERNALRETURN": 2,
+        "JUMP": 1
+      },
+      "derive_unpack_gas": 1029,
+      "derive_pack_gas": 639
+    },
+    "u64x2": {
+      "types": [
+        "u64",
+        "u64"
+      ],
+      "bits": 128,
+      "route": "u128",
+      "unpack_gas": 759,
+      "pack_gas": 636,
+      "unpack_ops": {
+        "SET": 14,
+        "CALLDATACOPY": 1,
+        "MOV": 13,
+        "ADD": 6,
+        "INTERNALCALL": 2,
+        "RETURN": 1,
+        "JUMP": 1,
+        "LT": 2,
+        "JUMPI": 2,
+        "INTERNALRETURN": 2,
+        "CAST": 9,
+        "SHR": 1
+      },
+      "pack_ops": {
+        "SET": 13,
+        "CALLDATACOPY": 1,
+        "CAST": 5,
+        "MOV": 12,
+        "INTERNALCALL": 2,
+        "ADD": 6,
+        "RETURN": 1,
+        "LT": 2,
+        "JUMPI": 2,
+        "SHL": 1,
+        "OR": 1,
+        "INTERNALRETURN": 2,
+        "JUMP": 1
+      },
+      "derive_unpack_gas": 567,
+      "derive_pack_gas": 477
+    },
+    "u64_bool": {
+      "types": [
+        "u64",
+        "bool"
+      ],
+      "bits": 65,
+      "route": "u128",
+      "unpack_gas": 801,
+      "pack_gas": 636,
+      "unpack_ops": {
+        "SET": 15,
+        "CALLDATACOPY": 1,
+        "MOV": 14,
+        "ADD": 6,
+        "INTERNALCALL": 2,
+        "RETURN": 1,
+        "JUMP": 1,
+        "LT": 2,
+        "JUMPI": 2,
+        "INTERNALRETURN": 2,
+        "CAST": 8,
+        "SHR": 1,
+        "EQ": 1
+      },
+      "pack_ops": {
+        "SET": 13,
+        "CALLDATACOPY": 1,
+        "CAST": 5,
+        "MOV": 12,
+        "INTERNALCALL": 2,
+        "ADD": 6,
+        "RETURN": 1,
+        "LT": 2,
+        "JUMPI": 2,
+        "SHL": 1,
+        "OR": 1,
+        "INTERNALRETURN": 2,
+        "JUMP": 1
+      },
+      "derive_unpack_gas": 516,
+      "derive_pack_gas": 477
+    },
+    "u128_u64": {
+      "types": [
+        "u128",
+        "u64"
+      ],
+      "bits": 192,
+      "route": "field",
+      "unpack_gas": 711,
+      "pack_gas": 528,
+      "unpack_ops": {
+        "SET": 13,
+        "CALLDATACOPY": 1,
+        "MOV": 14,
+        "ADD": 6,
+        "INTERNALCALL": 2,
+        "RETURN": 1,
+        "JUMP": 1,
+        "LT": 1,
+        "JUMPI": 1,
+        "INTERNALRETURN": 2,
+        "CAST": 9,
+        "SUB": 1,
+        "MUL": 1
+      },
+      "pack_ops": {
+        "SET": 12,
+        "CALLDATACOPY": 1,
+        "CAST": 4,
+        "MOV": 13,
+        "INTERNALCALL": 2,
+        "ADD": 7,
+        "RETURN": 1,
+        "MUL": 1,
+        "INTERNALRETURN": 2,
+        "JUMP": 1,
+        "LT": 1,
+        "JUMPI": 1
+      },
+      "derive_unpack_gas": 567,
+      "derive_pack_gas": 477
+    },
+    "u128_bool": {
+      "types": [
+        "u128",
+        "bool"
+      ],
+      "bits": 129,
+      "route": "field",
+      "unpack_gas": 732,
+      "pack_gas": 528,
+      "unpack_ops": {
+        "SET": 14,
+        "CALLDATACOPY": 1,
+        "MOV": 14,
+        "ADD": 6,
+        "INTERNALCALL": 2,
+        "RETURN": 1,
+        "JUMP": 1,
+        "LT": 1,
+        "JUMPI": 1,
+        "INTERNALRETURN": 2,
+        "CAST": 8,
+        "SUB": 1,
+        "MUL": 1,
+        "EQ": 1
+      },
+      "pack_ops": {
+        "SET": 12,
+        "CALLDATACOPY": 1,
+        "CAST": 4,
+        "MOV": 13,
+        "INTERNALCALL": 2,
+        "ADD": 7,
+        "RETURN": 1,
+        "MUL": 1,
+        "INTERNALRETURN": 2,
+        "JUMP": 1,
+        "LT": 1,
+        "JUMPI": 1
+      },
+      "derive_unpack_gas": 516,
+      "derive_pack_gas": 477
+    },
+    "u64x3": {
+      "types": [
+        "u64",
+        "u64",
+        "u64"
+      ],
+      "bits": 192,
+      "route": "field",
+      "unpack_gas": 1071,
+      "pack_gas": 789,
+      "unpack_ops": {
+        "SET": 15,
+        "CALLDATACOPY": 1,
+        "MOV": 14,
+        "ADD": 6,
+        "INTERNALCALL": 2,
+        "RETURN": 1,
+        "JUMP": 1,
+        "LT": 2,
+        "JUMPI": 2,
+        "INTERNALRETURN": 2,
+        "CAST": 15,
+        "SUB": 1,
+        "MUL": 1,
+        "SHR": 1
+      },
+      "pack_ops": {
+        "SET": 14,
+        "CALLDATACOPY": 1,
+        "CAST": 7,
+        "MOV": 14,
+        "INTERNALCALL": 2,
+        "ADD": 7,
+        "RETURN": 1,
+        "LT": 2,
+        "JUMPI": 2,
+        "SHL": 1,
+        "OR": 1,
+        "MUL": 1,
+        "INTERNALRETURN": 2,
+        "JUMP": 1
+      },
+      "derive_unpack_gas": 798,
+      "derive_pack_gas": 558
+    },
+    "u128_u64_u32_bool": {
+      "types": [
+        "u128",
+        "u64",
+        "u32",
+        "bool"
+      ],
+      "bits": 225,
+      "route": "field",
+      "unpack_gas": 1320,
+      "pack_gas": 1014,
+      "unpack_ops": {
+        "SET": 18,
+        "CALLDATACOPY": 1,
+        "MOV": 18,
+        "ADD": 6,
+        "INTERNALCALL": 2,
+        "RETURN": 1,
+        "JUMP": 1,
+        "LT": 3,
+        "JUMPI": 3,
+        "INTERNALRETURN": 2,
+        "CAST": 14,
+        "SUB": 1,
+        "MUL": 1,
+        "SHR": 2,
+        "EQ": 1
+      },
+      "pack_ops": {
+        "SET": 16,
+        "CALLDATACOPY": 1,
+        "CAST": 9,
+        "MOV": 15,
+        "INTERNALCALL": 2,
+        "ADD": 7,
+        "RETURN": 1,
+        "LT": 3,
+        "JUMPI": 3,
+        "SHL": 2,
+        "OR": 2,
+        "MUL": 1,
+        "INTERNALRETURN": 2,
+        "JUMP": 1
+      },
+      "derive_unpack_gas": 978,
+      "derive_pack_gas": 639
+    },
+    "u64_alone": {
+      "types": [
+        "u64"
+      ],
+      "bits": 64,
+      "route": "u128",
+      "unpack_gas": 486,
+      "pack_gas": 375,
+      "unpack_ops": {
+        "SET": 12,
+        "CALLDATACOPY": 1,
+        "MOV": 12,
+        "ADD": 6,
+        "INTERNALCALL": 2,
+        "RETURN": 1,
+        "JUMP": 1,
+        "LT": 1,
+        "JUMPI": 1,
+        "INTERNALRETURN": 2,
+        "CAST": 6
+      },
+      "pack_ops": {
+        "SET": 11,
+        "CALLDATACOPY": 1,
+        "CAST": 2,
+        "MOV": 11,
+        "INTERNALCALL": 2,
+        "ADD": 6,
+        "RETURN": 1,
+        "INTERNALRETURN": 2,
+        "JUMP": 1,
+        "LT": 1,
+        "JUMPI": 1
+      },
+      "derive_unpack_gas": 378,
+      "derive_pack_gas": 375
+    },
+    "u128_alone": {
+      "types": [
+        "u128"
+      ],
+      "bits": 128,
+      "route": "u128",
+      "unpack_gas": 378,
+      "pack_gas": 375,
+      "unpack_ops": {
+        "SET": 12,
+        "CALLDATACOPY": 1,
+        "MOV": 12,
+        "ADD": 6,
+        "INTERNALCALL": 2,
+        "RETURN": 1,
+        "JUMP": 1,
+        "LT": 1,
+        "JUMPI": 1,
+        "INTERNALRETURN": 2,
+        "CAST": 3
+      },
+      "pack_ops": {
+        "SET": 11,
+        "CALLDATACOPY": 1,
+        "CAST": 2,
+        "MOV": 11,
+        "INTERNALCALL": 2,
+        "ADD": 6,
+        "RETURN": 1,
+        "INTERNALRETURN": 2,
+        "JUMP": 1,
+        "LT": 1,
+        "JUMPI": 1
+      },
+      "derive_unpack_gas": 378,
+      "derive_pack_gas": 375
+    },
+    "bool_alone": {
+      "types": [
+        "bool"
+      ],
+      "bits": 1,
+      "route": "u128",
+      "unpack_gas": 507,
+      "pack_gas": 375,
+      "unpack_ops": {
+        "SET": 13,
+        "CALLDATACOPY": 1,
+        "MOV": 12,
+        "ADD": 6,
+        "INTERNALCALL": 2,
+        "RETURN": 1,
+        "JUMP": 1,
+        "LT": 1,
+        "JUMPI": 1,
+        "INTERNALRETURN": 2,
+        "CAST": 5,
+        "EQ": 1
+      },
+      "pack_ops": {
+        "SET": 11,
+        "CALLDATACOPY": 1,
+        "CAST": 2,
+        "MOV": 11,
+        "INTERNALCALL": 2,
+        "ADD": 6,
+        "RETURN": 1,
+        "INTERNALRETURN": 2,
+        "JUMP": 1,
+        "LT": 1,
+        "JUMPI": 1
+      },
+      "derive_unpack_gas": 327,
+      "derive_pack_gas": 375
+    }
+  }
+}

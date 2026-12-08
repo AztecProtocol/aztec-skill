@@ -1,0 +1,158 @@
+{
+  "_comment": [
+    "owner: a label for who holds the nullifier key; values with different owners never share a note.",
+    "scope: '' for top-level Owned<...>/PrivateMutable/PrivateImmutable values; name the element type of each PrivateSet and declare it in scope_kinds as 'set'.",
+    "functions: kind = private | utility | initializer; has_public = the tx also has a public part (note hash / nullifier cost ~2x); delivery = onchain_unconstrained | offchain | onchain_constrained.",
+    "A private read of a PrivateMutable costs a full rewrite; a read of a PrivateImmutable costs no gas; utility reads are free."
+  ],
+  "actors": {
+    "user": 1.0,
+    "operator": 0.1
+  },
+  "gas": {
+    "FEE_PER_DA_GAS": 0.0,
+    "PRIVATE_GATE_WEIGHT": 0.0
+  },
+  "scope_kinds": {
+    "balances": "set"
+  },
+  "variables": [
+    {
+      "name": "sub.expiry",
+      "type": "u32",
+      "owner": "user"
+    },
+    {
+      "name": "sub.tier",
+      "type": "u8",
+      "owner": "user"
+    },
+    {
+      "name": "sub.credits",
+      "type": "u64",
+      "owner": "user"
+    },
+    {
+      "name": "sub.referrer",
+      "type": "AztecAddress",
+      "owner": "user",
+      "mutability": "immutable"
+    },
+    {
+      "name": "sub.joined_at",
+      "type": "u32",
+      "owner": "user",
+      "mutability": "immutable"
+    },
+    {
+      "name": "op.fee_recipient",
+      "type": "AztecAddress",
+      "owner": "operator"
+    },
+    {
+      "name": "op.fee_bps",
+      "type": "u16",
+      "owner": "operator"
+    },
+    {
+      "name": "bal.amount",
+      "type": "u128",
+      "owner": "user",
+      "scope": "balances"
+    },
+    {
+      "name": "bal.memo",
+      "type": "u32",
+      "owner": "user",
+      "scope": "balances"
+    }
+  ],
+  "functions": [
+    {
+      "name": "subscribe",
+      "kind": "initializer",
+      "calls": 1000,
+      "actor": "user",
+      "writes": [
+        "sub.expiry",
+        "sub.tier",
+        "sub.credits",
+        "sub.referrer",
+        "sub.joined_at"
+      ]
+    },
+    {
+      "name": "renew",
+      "kind": "private",
+      "calls": 12000,
+      "actor": "user",
+      "reads": [
+        "sub.expiry",
+        "sub.tier"
+      ],
+      "writes": [
+        "sub.expiry"
+      ]
+    },
+    {
+      "name": "use_credit",
+      "kind": "private",
+      "calls": 50000,
+      "actor": "user",
+      "reads": [
+        "sub.expiry",
+        "sub.credits"
+      ],
+      "writes": [
+        "sub.credits"
+      ]
+    },
+    {
+      "name": "prove_membership",
+      "kind": "private",
+      "calls": 20000,
+      "actor": "user",
+      "reads": [
+        "sub.referrer",
+        "sub.joined_at"
+      ]
+    },
+    {
+      "name": "set_fees",
+      "kind": "private",
+      "calls": 10,
+      "actor": "operator",
+      "reads": [
+        "op.fee_recipient",
+        "op.fee_bps"
+      ],
+      "writes": [
+        "op.fee_bps"
+      ]
+    },
+    {
+      "name": "pay",
+      "kind": "private",
+      "calls": 50000,
+      "actor": "user",
+      "has_public": true,
+      "reads": [
+        "bal.amount",
+        "bal.memo"
+      ],
+      "writes": [
+        "bal.amount",
+        "bal.memo"
+      ]
+    },
+    {
+      "name": "view_subscription",
+      "kind": "utility",
+      "calls": 100000,
+      "actor": "user",
+      "reads": [
+        "*"
+      ]
+    }
+  ]
+}

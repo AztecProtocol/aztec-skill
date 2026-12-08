@@ -1,0 +1,5 @@
+# Build outputs; rebuild with aztec compile (see each README)
+target/
+*.json.bak
+# Foundry build cache (forge build in l1/)
+cache/

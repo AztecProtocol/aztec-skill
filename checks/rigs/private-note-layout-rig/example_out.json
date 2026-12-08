@@ -1,0 +1,220 @@
+{
+  "optimal": {
+    "method": "top/user:exact(n=4), top/operator:exact(n=2), balances/user:exact(n=1)",
+    "objective": 4401577700.0,
+    "weighted_total": {
+      "l2": 4401577700.0,
+      "da": 69312608.0,
+      "gates": 558616926.0
+    },
+    "notes": [
+      {
+        "mode": "MUT",
+        "scope": "",
+        "owner": "user",
+        "members": [
+          "sub.expiry",
+          "sub.tier",
+          "sub.credits"
+        ],
+        "packed_fields": 1
+      },
+      {
+        "mode": "IMM",
+        "scope": "",
+        "owner": "user",
+        "members": [
+          "sub.referrer",
+          "sub.joined_at"
+        ],
+        "packed_fields": 2
+      },
+      {
+        "mode": "MUT",
+        "scope": "",
+        "owner": "operator",
+        "members": [
+          "op.fee_recipient",
+          "op.fee_bps"
+        ],
+        "packed_fields": 2
+      },
+      {
+        "mode": "SET",
+        "scope": "balances",
+        "owner": "user",
+        "members": [
+          "bal.amount",
+          "bal.memo"
+        ],
+        "packed_fields": 1
+      }
+    ],
+    "per_function": {
+      "subscribe": {
+        "l2": 55400.0,
+        "da": 1216.0,
+        "gates": 900.0
+      },
+      "renew": {
+        "l2": 27700.0,
+        "da": 608.0,
+        "gates": 4926.0
+      },
+      "use_credit": {
+        "l2": 27700.0,
+        "da": 608.0,
+        "gates": 4926.0
+      },
+      "prove_membership": {
+        "l2": 0.0,
+        "da": 0.0,
+        "gates": 300.0
+      },
+      "set_fees": {
+        "l2": 27700.0,
+        "da": 608.0,
+        "gates": 4926.0
+      },
+      "pay": {
+        "l2": 52575.0,
+        "da": 608.0,
+        "gates": 4926.0
+      },
+      "view_subscription": {
+        "l2": 0.0,
+        "da": 0.0,
+        "gates": 0.0
+      }
+    }
+  },
+  "naive": {
+    "method": "naive",
+    "objective": 8830855400.0,
+    "weighted_total": {
+      "l2": 8830855400.0,
+      "da": 139233216.0,
+      "gates": 1117683852.0
+    },
+    "notes": [
+      {
+        "mode": "MUT",
+        "scope": "",
+        "owner": "user",
+        "members": [
+          "sub.expiry"
+        ],
+        "packed_fields": 1
+      },
+      {
+        "mode": "MUT",
+        "scope": "",
+        "owner": "user",
+        "members": [
+          "sub.tier"
+        ],
+        "packed_fields": 1
+      },
+      {
+        "mode": "MUT",
+        "scope": "",
+        "owner": "user",
+        "members": [
+          "sub.credits"
+        ],
+        "packed_fields": 1
+      },
+      {
+        "mode": "IMM",
+        "scope": "",
+        "owner": "user",
+        "members": [
+          "sub.referrer"
+        ],
+        "packed_fields": 1
+      },
+      {
+        "mode": "IMM",
+        "scope": "",
+        "owner": "user",
+        "members": [
+          "sub.joined_at"
+        ],
+        "packed_fields": 1
+      },
+      {
+        "mode": "MUT",
+        "scope": "",
+        "owner": "operator",
+        "members": [
+          "op.fee_recipient"
+        ],
+        "packed_fields": 1
+      },
+      {
+        "mode": "MUT",
+        "scope": "",
+        "owner": "operator",
+        "members": [
+          "op.fee_bps"
+        ],
+        "packed_fields": 1
+      },
+      {
+        "mode": "SET",
+        "scope": "balances",
+        "owner": "user",
+        "members": [
+          "bal.amount"
+        ],
+        "packed_fields": 1
+      },
+      {
+        "mode": "SET",
+        "scope": "balances",
+        "owner": "user",
+        "members": [
+          "bal.memo"
+        ],
+        "packed_fields": 1
+      }
+    ],
+    "per_function": {
+      "subscribe": {
+        "l2": 138500.0,
+        "da": 3040.0,
+        "gates": 2250.0
+      },
+      "renew": {
+        "l2": 55400.0,
+        "da": 1216.0,
+        "gates": 9852.0
+      },
+      "use_credit": {
+        "l2": 55400.0,
+        "da": 1216.0,
+        "gates": 9852.0
+      },
+      "prove_membership": {
+        "l2": 0.0,
+        "da": 0.0,
+        "gates": 600.0
+      },
+      "set_fees": {
+        "l2": 55400.0,
+        "da": 1216.0,
+        "gates": 9852.0
+      },
+      "pay": {
+        "l2": 105150.0,
+        "da": 1216.0,
+        "gates": 9852.0
+      },
+      "view_subscription": {
+        "l2": 0.0,
+        "da": 0.0,
+        "gates": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,263 @@
+<title>%%TITLE%%</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<style>
+/* Layout: a sticky filter bar over two columns, the node index (left) and the graph's nodes as cards (right). */
+:root {
+  --bg: #f4f5f2; --card: #fdfdfb; --ink: #17201c; --ink2: #4c5752; --muted: #7b847f; --line: #dde1dc; --line2: #c5cbc5;
+  --accent: #0f6e66; --accent-bg: #e3efec; --author: #2f6b3a; --author-bg: #eaf3e6; --agent: #6b5b8a; --agent-bg: #efebf5;
+  --ships: #2f7d4f; --partly: #a86a12; --not: #c2410c; --flash: #fff1b8; --code: rgba(23,32,28,.06);
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cond: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121614; --card: #1a201d; --ink: #e8ece9; --ink2: #b4bdb8; --muted: #86908b; --line: #2a322e; --line2: #3a4440;
+  --accent: #4fb3a8; --accent-bg: #18302c; --author: #8fcf98; --author-bg: #1c2e1f; --agent: #b9a8dc; --agent-bg: #262035;
+  --ships: #5cc282; --partly: #e0a548; --not: #f0804f; --flash: #4a4220; --code: rgba(255,255,255,.08); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121614; --card: #1a201d; --ink: #e8ece9; --ink2: #b4bdb8; --muted: #86908b; --line: #2a322e; --line2: #3a4440;
+  --accent: #4fb3a8; --accent-bg: #18302c; --author: #8fcf98; --author-bg: #1c2e1f; --agent: #b9a8dc; --agent-bg: #262035;
+  --ships: #5cc282; --partly: #e0a548; --not: #f0804f; --flash: #4a4220; --code: rgba(255,255,255,.08); color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1320px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { padding-block: 28px 10px; }
+.kicker { font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 700 30px/1.15 var(--sans); margin: 8px 0 4px; text-wrap: balance; letter-spacing: -.01em; }
+.for { color: var(--ink2); margin: 0 0 14px; max-width: 75ch; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 18px; font: 13px/1.4 var(--sans); color: var(--ink2); font-variant-numeric: tabular-nums; }
+.stats b { color: var(--ink); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding-block: 10px; }
+.fgroup { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.fgroup > span { font: 500 11px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.fbtn { font: 500 13px/1 var(--sans); padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line2); background: var(--card); color: var(--ink); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.fbtn[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+.fbtn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fbtn.toggle[aria-pressed="false"] { text-decoration: none; }
+#q { font: 14px var(--sans); padding: 6px 10px; border: 1px solid var(--line2); border-radius: 8px; background: var(--card); color: var(--ink); min-width: 0; width: 220px; }
+.spacer { flex: 1; }
+#back { display: none; }
+#back.on { display: inline-flex; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: currentColor; flex: none; }
+.ring { width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 2px solid currentColor; flex: none; }
+.s-ships { color: var(--ships); } .s-partly { color: var(--partly); } .s-not { color: var(--not); }
+.t-well { color: var(--ships); } .t-thin { color: var(--partly); } .t-un { color: var(--not); }
+.t-well .ring { background: currentColor; }
+.t-thin .ring { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.t-un .ring { border-style: dashed; }
+.cols { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px; padding-block: 18px 80px; }
+nav.index { position: sticky; top: 64px; align-self: start; max-height: calc(100vh - 80px); overflow: auto; font-size: 13px; padding-right: 4px; }
+nav.index a { display: grid; grid-template-columns: 22px minmax(0, 1fr) 46px; gap: 6px; align-items: center; padding: 4px 6px; border-radius: 6px; color: var(--ink2); text-decoration: none; }
+nav.index a:hover { background: var(--accent-bg); color: var(--ink); }
+nav.index a.cur { background: var(--accent-bg); color: var(--ink); font-weight: 600; }
+nav.index a.hid { display: none; }
+nav.index .n { font: 11px var(--mono); color: var(--muted); text-align: right; }
+nav.index .mb { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: var(--line); }
+nav.index .mb i { display: block; height: 100%; }
+nav.index .off { color: var(--not); }
+main { min-width: 0; }
+details.panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 14px; }
+details.panel > summary { cursor: pointer; padding: 12px 16px; font: 600 15px/1.3 var(--sans); list-style: none; display: flex; gap: 8px; align-items: center; }
+details.panel > summary::before { content: "▸"; color: var(--muted); transition: transform .15s; }
+details.panel[open] > summary::before { transform: rotate(90deg); }
+details.panel > .in { padding: 0 18px 14px; overflow-x: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink2); margin: 4px 0 10px; }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+pre.mermaid { background: transparent; margin: 0; min-width: 640px; text-align: center; }
+.node { background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 14px; padding: 6px 18px 10px 14px; scroll-margin-top: 70px; transition: background-color .6s; position: relative; }
+.node.off { border-left: 3px solid var(--not); }
+.node.leafnode { border-style: dashed; }
+.node.flash { background: var(--flash); }
+.node.hid { display: none; }
+.nodehead { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; align-items: center; }
+.num { font: 11px var(--mono); color: var(--muted); }
+.fold { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 14px; padding: 2px 6px; border-radius: 4px; }
+.node.folded .nodebody > ul > li > ul { display: none; }
+.node.folded .fold { transform: rotate(-90deg); }
+.nodebody > ul { padding-left: 0; }
+.nodebody > ul > li { list-style: none; }
+.nodebody > ul > li > .t { font-size: 15.5px; padding-right: 54px; }
+.nodebody > ul > li > .t > a.goto:first-child, .nodebody > ul > li > .t > b:first-child { font: 600 18px/1.3 var(--cond); color: var(--ink); text-decoration: none; pointer-events: none; letter-spacing: .005em; }
+ul { margin: 4px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+li::marker { color: var(--line2); }
+.t { max-width: 78ch; }
+li.leaf { background: color-mix(in srgb, var(--accent-bg) 55%, transparent); border-radius: 8px; padding: 6px 10px; margin: 6px 0 6px -10px; list-style: none; }
+li.leaf.dim { opacity: .28; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 4px; font-size: 13px; }
+.chip { display: inline-flex; gap: 6px; align-items: baseline; }
+.chip .dot, .chip .ring { position: relative; top: 1px; }
+.chip > :not(i) { color: var(--ink2); }
+.chip { color: var(--ink2); }
+.chip.s-ships .dot { color: var(--ships); } .chip.s-partly .dot { color: var(--partly); } .chip.s-not .dot { color: var(--not); }
+.chip.t-well .ring { color: var(--ships); } .chip.t-thin .ring { color: var(--partly); } .chip.t-un .ring { color: var(--not); }
+li.why > .t, li.atleaf > .t { color: var(--ink2); font-size: 14px; }
+li.offpath > .t { color: var(--not); font-weight: 500; }
+li.flagline > .t { color: var(--partly); font-size: 14px; }
+.kw { font: 600 12px/1 var(--mono); color: var(--muted); letter-spacing: .02em; }
+.kw.go { color: var(--accent); }
+li.question > .t { font-weight: 600; }
+a.goto { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+q.author { background: var(--author-bg); color: var(--author); padding: 0 3px; border-radius: 3px; quotes: "\201C" "\201D"; }
+.tag.agent { font: 500 11px/1 var(--mono); color: var(--agent); background: var(--agent-bg); padding: 2px 5px; border-radius: 4px; white-space: nowrap; }
+.ref { font: 12.5px var(--mono); color: var(--muted); white-space: nowrap; }
+code { font: 13px var(--mono); background: var(--code); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+.flag { color: var(--partly); }
+h2.part { font: 600 13px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 26px 0 10px; }
+.tail { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 18px 12px; }
+.empty { display: none; color: var(--muted); padding: 20px 0; }
+.empty.on { display: block; }
+footer { color: var(--muted); font-size: 12.5px; padding-block: 0 40px; }
+@media (max-width: 900px) {
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  nav.index { display: none; }
+  #q { width: 100%; }
+  .nodebody > ul > li > .t { padding-right: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .node { transition: none; } html { scroll-behavior: auto; } }
+</style>
+
+<header class="top wrap">
+  <div class="kicker">%%KICKER%%</div>
+  <h1>%%SECTITLE%%</h1>
+  <p class="for">For: %%FOR%%</p>
+  <div class="stats">
+    <span><b>%%NNODES%%</b> nodes</span><span><b>%%NLEAVES%%</b> leaves</span>
+    <span class="s-ships"><i class="dot"></i> <b>%%S_SHIPS%%</b> ship in Aztec.nr</span>
+    <span class="s-partly"><i class="dot"></i> <b>%%S_PARTLY%%</b> partly</span>
+    <span class="s-not"><i class="dot"></i> <b>%%S_NOT%%</b> not in Aztec.nr</span>
+    <span class="t-well"><i class="ring"></i> <b>%%T_WELL%%</b> well trodden</span>
+    <span class="t-thin"><i class="ring"></i> <b>%%T_THIN%%</b> thin</span>
+    <span class="t-un"><i class="ring"></i> <b>%%T_UN%%</b> untrodden</span>
+  </div>
+</header>
+
+<div class="bar"><div class="wrap">
+  <div class="fgroup" role="group" aria-label="Support filter"><span>Support</span>
+    <button class="fbtn s-ships" data-f="s" data-v="ships" aria-pressed="true"><i class="dot"></i>ships</button>
+    <button class="fbtn s-partly" data-f="s" data-v="partly" aria-pressed="true"><i class="dot"></i>partly</button>
+    <button class="fbtn s-not" data-f="s" data-v="not" aria-pressed="true"><i class="dot"></i>not built</button>
+  </div>
+  <div class="fgroup" role="group" aria-label="Trodden filter"><span>Trodden</span>
+    <button class="fbtn t-well" data-f="t" data-v="well" aria-pressed="true"><i class="ring"></i>well</button>
+    <button class="fbtn t-thin" data-f="t" data-v="thin" aria-pressed="true"><i class="ring"></i>thin</button>
+    <button class="fbtn t-un" data-f="t" data-v="un" aria-pressed="true"><i class="ring"></i>untrodden</button>
+  </div>
+  <button class="fbtn toggle" id="onlym" aria-pressed="false" title="Hide nodes that have no leaf matching the filters">Only nodes with matching leaves</button>
+  <div class="spacer"></div>
+  <input id="q" type="search" placeholder="Search nodes" aria-label="Search nodes">
+  <button class="fbtn toggle" id="foldall" aria-pressed="false">Fold all</button>
+  <button class="fbtn toggle" id="back" title="Back to where you followed the last go-to">← Back</button>
+</div></div>
+
+<div class="wrap cols">
+  <nav class="index" id="index" aria-label="Nodes"></nav>
+  <main>
+    <details class="panel"><summary>How to use it</summary><div class="in">
+      <div class="legend">
+        <span class="s-ships"><i class="dot"></i>Support: Aztec.nr ships it</span>
+        <span class="s-partly"><i class="dot"></i>partly in Aztec.nr</span>
+        <span class="s-not"><i class="dot"></i>not in Aztec.nr</span>
+        <span class="t-well"><i class="ring"></i>Trodden: well (examples exist)</span>
+        <span class="t-thin"><i class="ring"></i>thin</span>
+        <span class="t-un"><i class="ring"></i>untrodden</span>
+        <span><q class="author">Author's words</q></span>
+        <span><span class="tag agent">agent addition</span></span>
+      </div>
+      %%PRE%%
+    </div></details>
+    <details class="panel" open><summary>Map of the go-to links</summary><div class="in">
+      <div class="legend"><span>Rounded: a question. Square, dashed: a node that is itself a leaf. Orange border: off the beaten path (every leaf not in Aztec.nr or untrodden), or every leaf not in Aztec.nr.</span></div>
+      <pre class="mermaid">%%MERMAID%%</pre>
+    </div></details>
+    <h2 class="part">The graph</h2>
+    <div class="empty" id="empty">No node matches. Clear the search or turn filters back on.</div>
+    %%NODES%%
+    <h2 class="part">After the graph</h2>
+    <div class="tail">%%TAIL%%</div>
+  </main>
+</div>
+<footer class="wrap">Built from full-skill.md by tools/decision-graphs/build.py. Section numbers (§N.M) refer to the skill body.</footer>
+
+<script>
+(() => {
+  const INDEX = %%INDEX%%;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const F = { s: new Set(["ships", "partly", "not"]), t: new Set(["well", "thin", "un"]) };
+  const stack = [];
+  const nav = $("#index");
+  nav.innerHTML = INDEX.map((n, i) => {
+    const tot = n.n || 1;
+    const bar = n.n ? `<span class="mb" title="${n.s.ships} ship, ${n.s.partly} partly, ${n.s.not} not in Aztec.nr">` +
+      `<i style="width:${100*n.s.ships/tot}%;background:var(--ships)"></i><i style="width:${100*n.s.partly/tot}%;background:var(--partly)"></i><i style="width:${100*n.s.not/tot}%;background:var(--not)"></i></span>` : `<span></span>`;
+    return `<a href="#${n.id}" data-to="${n.id}"><span class="n">${i + 1}</span><span class="${n.off ? "off" : ""}">${esc(n.name)}</span>${bar}</a>`;
+  }).join("");
+  function esc(s) { return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+  function go(id, from) {
+    const el = document.getElementById(id); if (!el) return;
+    if (from) { stack.push(from); $("#back").classList.add("on"); }
+    if (el.classList.contains("hid")) { el.classList.remove("hid"); }
+    el.scrollIntoView({ behavior: (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth", block: "start" });
+    el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 900);
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-to]"); if (!a) return;
+    e.preventDefault();
+    const from = a.closest(".node");
+    go(a.dataset.to, from && !a.closest("nav") ? { id: from.id, y: window.scrollY } : null);
+  });
+  $("#back").addEventListener("click", () => {
+    const p = stack.pop(); if (!p) return;
+    window.scrollTo({ top: p.y });
+    const el = document.getElementById(p.id); if (el) { el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 900); }
+    if (!stack.length) $("#back").classList.remove("on");
+  });
+
+  function apply() {
+    const q = $("#q").value.trim().toLowerCase();
+    const only = $("#onlym").getAttribute("aria-pressed") === "true";
+    let shown = 0;
+    $$(".node").forEach((node, i) => {
+      let any = false;
+      $$("li.leaf", node).forEach((li) => {
+        const ok = F.s.has(li.dataset.s) && F.t.has(li.dataset.t);
+        li.classList.toggle("dim", !ok); if (ok) any = true;
+      });
+      let hide = (only && !any) || (q && !node.textContent.toLowerCase().includes(q));
+      node.classList.toggle("hid", hide);
+      nav.children[i].classList.toggle("hid", hide);
+      if (!hide) shown++;
+    });
+    $("#empty").classList.toggle("on", shown === 0);
+  }
+  $$(".fbtn[data-f]").forEach((b) => b.addEventListener("click", () => {
+    const set = F[b.dataset.f], v = b.dataset.v, on = b.getAttribute("aria-pressed") === "true";
+    if (on) set.delete(v); else set.add(v);
+    b.setAttribute("aria-pressed", String(!on)); apply();
+  }));
+  $("#onlym").addEventListener("click", (e) => { const b = e.currentTarget; b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); apply(); });
+  $("#q").addEventListener("input", apply);
+  $$(".fold").forEach((b) => b.addEventListener("click", () => b.closest(".node").classList.toggle("folded")));
+  $("#foldall").addEventListener("click", (e) => {
+    const b = e.currentTarget, on = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Unfold all" : "Fold all";
+    $$(".node").forEach((n) => n.classList.toggle("folded", on));
+  });
+
+  const links = new Map(INDEX.map((n, i) => [n.id, nav.children[i]]));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((ents) => {
+      ents.forEach((en) => { if (en.isIntersecting) { $$("a.cur", nav).forEach((a) => a.classList.remove("cur")); const a = links.get(en.target.id); if (a) { a.classList.add("cur"); } } });
+    }, { rootMargin: "-80px 0px -70% 0px" });
+    $$(".node").forEach((n) => io.observe(n));
+  }
+  const h = location.hash.slice(1);
+  if (h && document.getElementById(h)) setTimeout(() => go(h), 50);
+})();
+</script>

@@ -1,0 +1,299 @@
+{
+  "snapshot": {
+    "utc": "2026-11-30 15:47 UTC",
+    "nodeVersion": "6.1.0",
+    "rollup": "0xe37a2663cc9c119ba41572c40fab0bbb23a5402f",
+    "txsLimits": {
+      "daGas": 117624,
+      "l2Gas": 6540000
+    },
+    "feeJuiceL1FromNode": "0xa27ec0006e59f245217ff08cd52a7e8b169e62d2",
+    "rollupFeeAsset": "0xa27ec0006e59f245217ff08cd52a7e8b169e62d2",
+    "portalUnderlying": "0xa27ec0006e59f245217ff08cd52a7e8b169e62d2",
+    "currentMinFees": {
+      "feePerDaGas": "0",
+      "feePerL2Gas": "3541030933372"
+    },
+    "predicted": {
+      "none": [
+        {
+          "feePerDaGas": "0",
+          "feePerL2Gas": "3319910477348"
+        },
+        {
+          "feePerDaGas": "0",
+          "feePerL2Gas": "3541030933372"
+        },
+        {
+          "feePerDaGas": "0",
+          "feePerL2Gas": "3541030933372"
+        },
+        {
+          "feePerDaGas": "0",
+          "feePerL2Gas": "3354451085451"
+        }
+      ],
+      "target": [
+        {
+          "feePerDaGas": "0",
+          "feePerL2Gas": "3319910477348"
+        },
+        {
+          "feePerDaGas": "0",
+          "feePerL2Gas": "3541030933372"
+        },
+        {
+          "feePerDaGas": "0",
+          "feePerL2Gas": "3541030933372"
+        },
+        {
+          "feePerDaGas": "0",
+          "feePerL2Gas": "3354451085451"
+        }
+      ],
+      "limit": [
+        {
+          "feePerDaGas": "0",
+          "feePerL2Gas": "3319910477348"
+        },
+        {
+          "feePerDaGas": "0",
+          "feePerL2Gas": "3541030933372"
+        },
+        {
+          "feePerDaGas": "0",
+          "feePerL2Gas": "3541030933372"
+        },
+        {
+          "feePerDaGas": "0",
+          "feePerL2Gas": "3770803450661"
+        }
+      ]
+    },
+    "l1BaseFeeLive": 475799542,
+    "l1BlobBaseFeeLive": 28042585,
+    "manaMinFeeAtNowFA": 3541030933372,
+    "manaMinFeeAtNowEth": 17672432,
+    "l1FeesUsedByRollup": {
+      "baseFee": 625073059,
+      "blobFee": 35757834
+    },
+    "ethPerFeeAssetE12": 4990759,
+    "manaTarget": 75000000,
+    "provingCostPerManaEth": 12500000,
+    "protocolFeeMarginBps": 0,
+    "epochDuration": 32,
+    "lastCheckpoint": {
+      "number": 40431,
+      "excessMana": 0,
+      "manaUsed": 3842042
+    },
+    "prices": {
+      "aztecUsd": 0.00813821,
+      "aztecEthMarket": 4.98e-06,
+      "aztecSrc": "coingecko",
+      "ethUsd": 1634.55,
+      "ethSrc": "coingecko"
+    }
+  },
+  "table": [
+    {
+      "case": "a  public transfer (Token.transfer_in_public) from a Schnorr account",
+      "mana": 670079,
+      "daGas": 256,
+      "feeJuice": 2.3727704668029763,
+      "usd": 0.01931010434064065
+    },
+    {
+      "case": "b  deploy small forwarder: class + instance + public initializer",
+      "mana": 912713,
+      "daGas": 4256,
+      "feeJuice": 3.231944966290758,
+      "usd": 0.02630224684411711
+    },
+    {
+      "case": "c  later instance of the published small forwarder class",
+      "mana": 808913,
+      "daGas": 896,
+      "feeJuice": 2.864385955406745,
+      "usd": 0.023310974426150724
+    },
+    {
+      "case": "d  later small instance + first forward call in one BatchCall",
+      "mana": 927116,
+      "daGas": 1024,
+      "feeJuice": 3.2829464348241153,
+      "usd": 0.026717307505349962
+    },
+    {
+      "case": "e  forward call on an existing small forwarder",
+      "mana": 689003,
+      "daGas": 256,
+      "feeJuice": 2.439780936186108,
+      "usd": 0.019855449612679144
+    },
+    {
+      "case": "b2 deploy big forwarder (2 immutables, forward + refund)",
+      "mana": 1010888,
+      "daGas": 5696,
+      "feeJuice": 3.579585678174554,
+      "usd": 0.029131419961976938
+    },
+    {
+      "case": "c2 later instance of the published big forwarder class",
+      "mana": 907088,
+      "daGas": 1056,
+      "feeJuice": 3.2120266672905404,
+      "usd": 0.026140147544010547
+    },
+    {
+      "case": "d2 later big instance + first forward in one BatchCall",
+      "mana": 1029821,
+      "daGas": 1184,
+      "feeJuice": 3.646628016836086,
+      "usd": 0.029677024592895604
+    },
+    {
+      "case": "e2 forward call on an existing big forwarder",
+      "mana": 693533,
+      "daGas": 256,
+      "feeJuice": 2.4558218063142836,
+      "usd": 0.019985993582364966
+    }
+  ],
+  "reserve": [
+    {
+      "case": "a  public transfer (Token.transfer_in_public) from a Schnorr account",
+      "embeddedWalletReserveFJ": 4.169115304556048
+    },
+    {
+      "case": "b  deploy small forwarder: class + instance + public initializer",
+      "embeddedWalletReserveFJ": 5.678745153617826
+    },
+    {
+      "case": "c  later instance of the published small forwarder class",
+      "embeddedWalletReserveFJ": 5.032919646623117
+    },
+    {
+      "case": "d  later small instance + first forward call in one BatchCall",
+      "embeddedWalletReserveFJ": 5.76835641222106
+    },
+    {
+      "case": "e  forward call on an existing small forwarder",
+      "embeddedWalletReserveFJ": 4.286860527704661
+    },
+    {
+      "case": "b2 deploy big forwarder (2 immutables, forward + refund)",
+      "embeddedWalletReserveFJ": 6.2895700629835
+    },
+    {
+      "case": "c2 later instance of the published big forwarder class",
+      "embeddedWalletReserveFJ": 5.643744555988791
+    },
+    {
+      "case": "d2 later big instance + first forward in one BatchCall",
+      "embeddedWalletReserveFJ": 6.4073718481838755
+    },
+    {
+      "case": "e2 forward call on an existing big forwarder",
+      "embeddedWalletReserveFJ": 4.315045398096628
+    }
+  ],
+  "baseWalletNetworkMaxReserveFJ": 36.99158185098441,
+  "bounds": [
+    {
+      "scenario": "today (rollup inputs)",
+      "feePerManaFJ": 3541030933372,
+      "feePerManaEthWei": 17672432,
+      "usdPerMillionMana": 0.028817653352277345,
+      "sequencerEth": 4521314,
+      "proverL1Eth": 651118,
+      "provingCostEth": 12500000,
+      "congestionMultiplier": 1.0
+    },
+    {
+      "scenario": "L1 base fee 2 gwei",
+      "feePerManaFJ": 5738100156710,
+      "feePerManaEthWei": 28637475,
+      "usdPerMillionMana": 0.046697864076338885,
+      "sequencerEth": 14054141,
+      "proverL1Eth": 2083334,
+      "provingCostEth": 12500000,
+      "congestionMultiplier": 1.0
+    },
+    {
+      "scenario": "L1 base fee 10 gwei",
+      "feePerManaFJ": 18521726855576,
+      "feePerManaEthWei": 92437475,
+      "usdPerMillionMana": 0.15073370271331715,
+      "sequencerEth": 69520808,
+      "proverL1Eth": 10416667,
+      "provingCostEth": 12500000,
+      "congestionMultiplier": 1.0
+    },
+    {
+      "scenario": "L1 base fee 50 gwei, blob fee 10 gwei",
+      "feePerManaFJ": 92907471789362,
+      "feePerManaEthWei": 463678801,
+      "usdPerMillionMana": 0.7561005159909038,
+      "sequencerEth": 399095467,
+      "proverL1Eth": 52083334,
+      "provingCostEth": 12500000,
+      "congestionMultiplier": 1.0
+    },
+    {
+      "scenario": "congestion x2 (about 6 full checkpoints in a row)",
+      "feePerManaFJ": 7082061666373,
+      "feePerManaEthWei": 35344863,
+      "usdPerMillionMana": 0.05763530507389341,
+      "sequencerEth": 4521314,
+      "proverL1Eth": 651118,
+      "provingCostEth": 12500000,
+      "congestionMultiplier": 1.999999999
+    },
+    {
+      "scenario": "congestion x10 (about 20 full checkpoints in a row)",
+      "feePerManaFJ": 35410309333712,
+      "feePerManaEthWei": 176724320,
+      "usdPerMillionMana": 0.28817653352270833,
+      "sequencerEth": 4521314,
+      "proverL1Eth": 651118,
+      "provingCostEth": 12500000,
+      "congestionMultiplier": 10.000000001
+    },
+    {
+      "scenario": "protocol fee margin +50% (one governance step)",
+      "feePerManaFJ": 5311546400058,
+      "feePerManaEthWei": 26508648,
+      "usdPerMillionMana": 0.043226480028416024,
+      "sequencerEth": 4521314,
+      "proverL1Eth": 651118,
+      "provingCostEth": 12500000,
+      "congestionMultiplier": 1.5
+    },
+    {
+      "scenario": "provingCostPerMana x1.5 (one governance step)",
+      "feePerManaFJ": 4793345461082,
+      "feePerManaEthWei": 23922432,
+      "usdPerMillionMana": 0.039009251964832146,
+      "sequencerEth": 4521314,
+      "proverL1Eth": 651118,
+      "provingCostEth": 18750000,
+      "congestionMultiplier": 1.0
+    },
+    {
+      "scenario": "provingCostPerMana x2/3 (one governance step down)",
+      "feePerManaFJ": 2706154514775,
+      "feePerManaEthWei": 13505765,
+      "usdPerMillionMana": 0.022023253733687055,
+      "sequencerEth": 4521314,
+      "proverL1Eth": 651118,
+      "provingCostEth": 8333333,
+      "congestionMultiplier": 1.0
+    }
+  ],
+  "formulaCheck": {
+    "ported": 3541030933372,
+    "onchain": 3541030933372
+  }
+}

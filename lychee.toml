@@ -1,0 +1,33 @@
+# Settings for the weekly check of external links (.github/workflows/links.yml). Run it locally with
+#   lychee --github-token "$(gh auth token)" README.md CONTRIBUTING.md AGENTS.md 'skills/**/*.md' 'checks/**/*.md'
+
+# Retries and pacing: most links are GitHub permalinks, so requests to one host are spread out.
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+max_concurrency = 8
+host_concurrency = 4
+
+# Reuse successful results for a day, so a re-run after a failure only re-checks what failed.
+cache = true
+max_cache_age = "1d"
+cache_exclude_status = "400.."
+
+# 429 (rate limited) is not evidence that a link is dead.
+accept = ["200..=299", "429"]
+scheme = ["https", "http"]
+no_progress = true
+
+# The claim checks' READMEs give local service addresses (a TXE on 127.0.0.1), which only exist while a check runs.
+exclude_loopback = true
+
+# Each exclusion says why. Prefer fixing or replacing a link to adding an exclusion.
+exclude = [
+    # x.com answers automated requests with an error page or a login wall, whatever the post's state.
+    '^https?://(www\.)?(x|twitter)\.com/',
+    # Bot protection: these hosts answer lychee with 403 although the pages open in a browser (checked 2026-12-06).
+    '^https://(eprint\.)?iacr\.org/',
+    '^https://media\.defense\.gov/',
+    # A pattern in the skill's prose ("errors/N", where N is an error number), not a page.
+    '^https://docs\.aztec\.network/errors/N$',
+]

@@ -1,0 +1,77 @@
+# Weekly checks of what the repository points at outside itself:
+# - links: the external links in the shipped Markdown (the skill, whose bibliography holds most of them, the
+#   maintainer skill, the README and contributor files, the check READMEs), with lychee; settings and the documented
+#   exclusions are in lychee.toml.
+# - pins: every bibliography entry's pinned file read at its commit, every tag still on its recorded commit, every
+#   cited line range inside its file, and bibliography.md exactly as pins.py renders it
+#   (tools/bibliography/check_pins.py --fetch; no clones needed).
+#
+# Scheduled and manual only, never on pull requests: network checks fail for reasons that have nothing to do with a
+# change (rate limits, a site that is down for an hour), and would block merging. A failed run is the signal;
+# GitHub notifies the repository's owner, and the run's summary lists the dead links.
+name: links
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: External links
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Successful results are cached for a day (lychee.toml), so re-running a failed job re-checks only what failed.
+      - name: Restore the link cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lycheecache
+          key: lychee-${{ github.sha }}
+          restore-keys: lychee-
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          lycheeVersion: v0.24.2
+          # The token lets lychee check github.com links through the GitHub API, within its rate limit.
+          token: ${{ secrets.GITHUB_TOKEN }}
+          args: >-
+            --config lychee.toml
+            README.md CONTRIBUTING.md AGENTS.md
+            'skills/**/*.md' 'checks/**/*.md'
+          fail: true
+
+  pins:
+    name: Bibliography pins
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      # Answers about a commit never change, so the cache only grows; pull requests restore it too.
+      - name: Restore the bibliography pin cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/bibliography
+          key: bibliography-pins-${{ github.run_id }}
+          restore-keys: bibliography-pins-
+
+      - name: Check every pin
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BIBLIOGRAPHY_CACHE_DIR: .cache/bibliography
+        run: python3 tools/bibliography/check_pins.py --fetch

@@ -1,0 +1,3 @@
+B22: an L2-to-L1 exit on the local network, waited to PROVEN with no time warp, then consumed from the L1 Outbox by a portal (partial-epoch root); controls for a wrong content and a second consume. Run: forge build in l1/, aztec compile in contract/, then ../_harness/run.sh check.mjs against a local network.
+
+Backs, in the skill body (`skills/aztec-v6/references/full-skill.md`): §18.10 "Finality: stages, timings and what to wait for"; §11.1 "Portals and L1/L2 messages: how they work". Its original conclusion did not hold when it ran, so no claim in the skill rests on it alone; it is kept as a record of what a local network does.

@@ -1,0 +1,43 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+out/
+target/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs and local env
+*.log
+npm-debug.log*
+.env
+.env.local
+
+# Empty editor swap/undo dirs some tool creates in every repo
+.vimdirs/
+
+# Fetched at a pinned commit by checks/claims/fetch-private-fee-juice.sh (B13-B15); never tracked
+checks/claims/_vendor/
+
+# lychee link-check cache (lychee.toml)
+.lycheecache
+
+# check_pins.py --fetch answers cache in CI (BIBLIOGRAPHY_CACHE_DIR)
+.cache/
+
+# Private workspace: its own Git repository, never part of this one
+/private/

@@ -1,0 +1,11 @@
+[package]
+name = "escrow_swap"
+type = "contract"
+compiler_version = ">=1.0.0"
+
+# aztec-nr is pinned through the aztec-labs-eng/aztec-nr mirror at v6.0.0, the same source aztec-standards
+# v6.0.0 uses, so the Token and Escrow interfaces share one `aztec` crate with this contract.
+[dependencies]
+aztec = { git = "https://github.com/aztec-labs-eng/aztec-nr", tag = "v6.0.0", directory = "aztec" }
+token = { git = "https://github.com/AztecProtocol/aztec-standards", tag = "v6.0.0", directory = "src/token_contract" }
+escrow = { git = "https://github.com/AztecProtocol/aztec-standards", tag = "v6.0.0", directory = "src/escrow_contract" }

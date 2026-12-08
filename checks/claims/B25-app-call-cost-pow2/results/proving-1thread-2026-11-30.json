@@ -1,0 +1,502 @@
+{
+ "note": "Single-thread bb (THREADS=1), one Node process per function, run in parallel on a shared, heavily loaded many-core server (load average about 200). bbCpuMs = user+system CPU of the prover bb process per proof.",
+ "run1_4reps": {
+  "sweep_0": {
+   "steps": [
+    "entrypoint",
+    "sponsor_unconditionally",
+    "sweep_0",
+    "private_kernel_init_3",
+    "private_kernel_reset_tail",
+    "hiding_kernel"
+   ],
+   "provingMs": [
+    13633,
+    14345,
+    13868,
+    13019
+   ],
+   "bbCpuMs": [
+    13260,
+    14000,
+    13580,
+    12760
+   ],
+   "wallMs": [
+    15270,
+    15331,
+    15089,
+    14153
+   ],
+   "medianProvingMs": 13868,
+   "medianBbCpuMs": 13580
+  },
+  "sweep_30k": {
+   "steps": [
+    "entrypoint",
+    "sponsor_unconditionally",
+    "sweep_30k",
+    "private_kernel_init_3",
+    "private_kernel_reset_tail",
+    "hiding_kernel"
+   ],
+   "provingMs": [
+    15176,
+    15591,
+    14369,
+    13909
+   ],
+   "bbCpuMs": [
+    14820,
+    15180,
+    14000,
+    13580
+   ],
+   "wallMs": [
+    17078,
+    16665,
+    15476,
+    14943
+   ],
+   "medianProvingMs": 15176,
+   "medianBbCpuMs": 14820
+  },
+  "sweep_32k": {
+   "steps": [
+    "entrypoint",
+    "sponsor_unconditionally",
+    "sweep_32k",
+    "private_kernel_init_3",
+    "private_kernel_reset_tail",
+    "hiding_kernel"
+   ],
+   "provingMs": [
+    14804,
+    15936,
+    14605,
+    14010
+   ],
+   "bbCpuMs": [
+    14380,
+    15500,
+    14230,
+    13690
+   ],
+   "wallMs": [
+    16753,
+    16995,
+    15738,
+    15099
+   ],
+   "medianProvingMs": 14804,
+   "medianBbCpuMs": 14380
+  },
+  "sweep_34k": {
+   "steps": [
+    "entrypoint",
+    "sponsor_unconditionally",
+    "sweep_34k",
+    "private_kernel_init_3",
+    "private_kernel_reset_tail",
+    "hiding_kernel"
+   ],
+   "provingMs": [
+    15101,
+    15841,
+    14545,
+    14164
+   ],
+   "bbCpuMs": [
+    14750,
+    15380,
+    14180,
+    13770
+   ],
+   "wallMs": [
+    16980,
+    16878,
+    15697,
+    15285
+   ],
+   "medianProvingMs": 15101,
+   "medianBbCpuMs": 14750
+  },
+  "sweep_50k": {
+   "steps": [
+    "entrypoint",
+    "sponsor_unconditionally",
+    "sweep_50k",
+    "private_kernel_init_3",
+    "private_kernel_reset_tail",
+    "hiding_kernel"
+   ],
+   "provingMs": [
+    15470,
+    16049,
+    14984,
+    14808
+   ],
+   "bbCpuMs": [
+    15130,
+    15580,
+    14600,
+    14460
+   ],
+   "wallMs": [
+    17555,
+    17138,
+    16098,
+    15905
+   ],
+   "medianProvingMs": 15470,
+   "medianBbCpuMs": 15130
+  },
+  "sweep_64k": {
+   "steps": [
+    "entrypoint",
+    "sponsor_unconditionally",
+    "sweep_64k",
+    "private_kernel_init_3",
+    "private_kernel_reset_tail",
+    "hiding_kernel"
+   ],
+   "provingMs": [
+    16239,
+    17117,
+    15440,
+    15312
+   ],
+   "bbCpuMs": [
+    15870,
+    16600,
+    15050,
+    14970
+   ],
+   "wallMs": [
+    18366,
+    18305,
+    16713,
+    16474
+   ],
+   "medianProvingMs": 16239,
+   "medianBbCpuMs": 15870
+  },
+  "sweep_67k": {
+   "steps": [
+    "entrypoint",
+    "sponsor_unconditionally",
+    "sweep_67k",
+    "private_kernel_init_3",
+    "private_kernel_reset_tail",
+    "hiding_kernel"
+   ],
+   "provingMs": [
+    16143,
+    16675,
+    15611,
+    15390
+   ],
+   "bbCpuMs": [
+    15710,
+    16230,
+    15170,
+    15010
+   ],
+   "wallMs": [
+    18195,
+    17818,
+    16918,
+    16478
+   ],
+   "medianProvingMs": 16143,
+   "medianBbCpuMs": 15710
+  },
+  "sweep_100k": {
+   "steps": [
+    "entrypoint",
+    "sponsor_unconditionally",
+    "sweep_100k",
+    "private_kernel_init_3",
+    "private_kernel_reset_tail",
+    "hiding_kernel"
+   ],
+   "provingMs": [
+    17461,
+    18747,
+    16743,
+    16742
+   ],
+   "bbCpuMs": [
+    17030,
+    18220,
+    16360,
+    16340
+   ],
+   "wallMs": [
+    19421,
+    20020,
+    18014,
+    17919
+   ],
+   "medianProvingMs": 17461,
+   "medianBbCpuMs": 17030
+  },
+  "sweep_129k": {
+   "steps": [
+    "entrypoint",
+    "sponsor_unconditionally",
+    "sweep_129k",
+    "private_kernel_init_3",
+    "private_kernel_reset_tail",
+    "hiding_kernel"
+   ],
+   "provingMs": [
+    19120,
+    19966,
+    18142,
+    18866
+   ],
+   "bbCpuMs": [
+    18600,
+    19420,
+    17700,
+    18400
+   ],
+   "wallMs": [
+    21366,
+    21313,
+    19465,
+    20136
+   ],
+   "medianProvingMs": 19120,
+   "medianBbCpuMs": 18600
+  },
+  "sweep_133k": {
+   "steps": [
+    "entrypoint",
+    "sponsor_unconditionally",
+    "sweep_133k",
+    "private_kernel_init_3",
+    "private_kernel_reset_tail",
+    "hiding_kernel"
+   ],
+   "provingMs": [
+    19984,
+    20777,
+    18743,
+    19024
+   ],
+   "bbCpuMs": [
+    19490,
+    20210,
+    18300,
+    18590
+   ],
+   "wallMs": [
+    22096,
+    22187,
+    20013,
+    20290
+   ],
+   "medianProvingMs": 19984,
+   "medianBbCpuMs": 19490
+  },
+  "sweep_200k": {
+   "steps": [
+    "entrypoint",
+    "sponsor_unconditionally",
+    "sweep_200k",
+    "private_kernel_init_3",
+    "private_kernel_reset_tail",
+    "hiding_kernel"
+   ],
+   "provingMs": [
+    24023,
+    23631,
+    22159,
+    23786
+   ],
+   "bbCpuMs": [
+    23290,
+    22750,
+    21590,
+    23200
+   ],
+   "wallMs": [
+    26414,
+    25475,
+    23601,
+    25214
+   ],
+   "medianProvingMs": 23786,
+   "medianBbCpuMs": 23200
+  },
+  "one_mode": {
+   "steps": [
+    "entrypoint",
+    "sponsor_unconditionally",
+    "one_mode",
+    "private_kernel_init_3",
+    "private_kernel_reset_tail",
+    "hiding_kernel"
+   ],
+   "provingMs": [
+    14928,
+    15601,
+    14308,
+    14093
+   ],
+   "bbCpuMs": [
+    14460,
+    15180,
+    13990,
+    13700
+   ],
+   "wallMs": [
+    16733,
+    16767,
+    15434,
+    15305
+   ],
+   "medianProvingMs": 14928,
+   "medianBbCpuMs": 14460
+  },
+  "two_modes": {
+   "steps": [
+    "entrypoint",
+    "sponsor_unconditionally",
+    "two_modes",
+    "private_kernel_init_3",
+    "private_kernel_reset_tail",
+    "hiding_kernel"
+   ],
+   "provingMs": [
+    15712,
+    15821,
+    15149,
+    14727
+   ],
+   "bbCpuMs": [
+    15310,
+    15380,
+    14780,
+    14390
+   ],
+   "wallMs": [
+    17669,
+    16953,
+    16228,
+    15785
+   ],
+   "medianProvingMs": 15712,
+   "medianBbCpuMs": 15310
+  },
+  "three_modes": {
+   "steps": [
+    "entrypoint",
+    "sponsor_unconditionally",
+    "three_modes",
+    "private_kernel_init_3",
+    "private_kernel_reset_tail",
+    "hiding_kernel"
+   ],
+   "provingMs": [
+    16665,
+    17457,
+    16069,
+    15973
+   ],
+   "bbCpuMs": [
+    16300,
+    17060,
+    15730,
+    15620
+   ],
+   "wallMs": [
+    18214,
+    18639,
+    17398,
+    17121
+   ],
+   "medianProvingMs": 16665,
+   "medianBbCpuMs": 16300
+  },
+  "dispatch": {
+   "steps": [
+    "entrypoint",
+    "sponsor_unconditionally",
+    "dispatch",
+    "mode_a",
+    "private_kernel_init_4",
+    "private_kernel_reset_tail",
+    "hiding_kernel"
+   ],
+   "provingMs": [
+    15577,
+    16763,
+    15009,
+    14965
+   ],
+   "bbCpuMs": [
+    15160,
+    16290,
+    14610,
+    14630
+   ],
+   "wallMs": [
+    18002,
+    18015,
+    16301,
+    16076
+   ],
+   "medianProvingMs": 15577,
+   "medianBbCpuMs": 15160
+  }
+ },
+ "run2_1rep_bbCpuMs_and_peak_bb_MiB": {
+  "dispatch": [
+   15300,
+   240
+  ],
+  "one_mode": [
+   15130,
+   251
+  ],
+  "sweep_0": [
+   13320,
+   236
+  ],
+  "sweep_129k": [
+   19400,
+   251
+  ],
+  "sweep_133k": [
+   21460,
+   251
+  ],
+  "sweep_200k": [
+   25270,
+   302
+  ],
+  "sweep_32k": [
+   14430,
+   250
+  ],
+  "sweep_34k": [
+   14540,
+   244
+  ],
+  "sweep_64k": [
+   16150,
+   251
+  ],
+  "sweep_67k": [
+   16600,
+   236
+  ],
+  "three_modes": [
+   17300,
+   250
+  ]
+ }
+}

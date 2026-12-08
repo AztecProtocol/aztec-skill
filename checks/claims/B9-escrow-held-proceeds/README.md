@@ -1,0 +1,3 @@
+B9: a two-party swap through the aztec-standards v6.0.0 Escrow where the taker's payment stays in the escrow and only the maker withdraws it (via a proceeds note the fill records); the taker, a key holder, cannot move it by any route (TXE). Run: build Token and Escrow from AztecProtocol/aztec-standards tag v6.0.0 (ed402d82) with `aztec compile --package escrow_contract` and `--package token_contract` there, copy target/token_contract-Token.json and target/escrow_contract-Escrow.json into this target/, then aztec compile --package escrow_swap; aztec-nargo test --oracle-resolver http://127.0.0.1:8453 --package escrow_swap_tests (own TXE).
+
+Backs, in the skill body (`skills/aztec-v6/references/full-skill.md`): §7.12 "Swaps".

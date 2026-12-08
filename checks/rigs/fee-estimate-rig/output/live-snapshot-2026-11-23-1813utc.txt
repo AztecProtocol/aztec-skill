@@ -1,0 +1,63 @@
+Snapshot 2026-11-23 18:13 UTC  node 6.0.0  rollup 0xe37a2663cc9c119ba41572c40fab0bbb23a5402f
+Fee asset: rollup.getFeeAsset 0xa27ec0006e59f245217ff08cd52a7e8b169e62d2, portal.UNDERLYING 0xa27ec0006e59f245217ff08cd52a7e8b169e62d2, node 0xa27ec0006e59f245217ff08cd52a7e8b169e62d2  -> all agree
+L1 live: base fee 0.270 gwei, blob base fee 0.0157 gwei; rollup uses base 0.317 gwei, blob 0.0218 gwei
+Rollup: manaTarget 75,000,000, provingCostPerMana 12,500,000 wei ETH, margin 0 bps, ethPerFeeAsset 5.332e-06 ETH/AZTEC, last checkpoint mana used 9,614,657 (excess 0)
+Fee per mana: current 2,839,543,094,419 FJ-wei (2.840e-06 AZTEC), on-chain 2,839,543,094,419, ported formula 2,839,543,094,419; worst predicted (limit) 3,224,228,043,805; DA fee per gas 0
+Prices: AZTEC $0.00927289 (coingecko), ETH $1741.49 (coingecko); market ETH/AZTEC 5.33e-06 vs rollup oracle 5.332e-06
+USD per mana via AZTEC price 2.633e-08; via ETH cost 2.637e-08
+
+Case | mana | DA gas | Fee Juice (AZTEC) | USD | EmbeddedWallet reserve (AZTEC)
+a  public transfer (Token.transfer_in_public) from a Schnorr account | 670,079 | 256 | 1.9027 | $0.01764 | 3.5648
+b  deploy small forwarder: class + instance + public initializer | 912,713 | 4,256 | 2.5917 | $0.02403 | 4.8556
+c  later instance of the published small forwarder class | 808,913 | 896 | 2.2969 | $0.02130 | 4.3034
+d  later small instance + first forward call in one BatchCall | 927,116 | 1,024 | 2.6326 | $0.02441 | 4.9322
+e  forward call on an existing small forwarder | 689,003 | 256 | 1.9565 | $0.01814 | 3.6655
+b2 deploy big forwarder (2 immutables, forward + refund) | 1,010,888 | 5,696 | 2.8705 | $0.02662 | 5.3779
+c2 later instance of the published big forwarder class | 907,088 | 1,056 | 2.5757 | $0.02388 | 4.8257
+d2 later big instance + first forward in one BatchCall | 1,029,821 | 1,184 | 2.9242 | $0.02712 | 5.4786
+e2 forward call on an existing big forwarder | 693,533 | 256 | 1.9693 | $0.01826 | 3.6896
+
+Non-estimating BaseWallet reserve (network max 6,540,000 mana): 31.63 AZTEC = $0.293
+
+Scenario | fee per mana (AZTEC) | USD per 1M mana | congestion x
+today (rollup inputs) | 2.840e-06 | $0.0263 | 1.00
+L1 base fee 2 gwei | 5.357e-06 | $0.0497 | 1.00
+L1 base fee 10 gwei | 1.732e-05 | $0.1606 | 1.00
+L1 base fee 50 gwei, blob fee 10 gwei | 1.755e-04 | $1.6270 | 1.00
+congestion x2 (about 6 full checkpoints in a row) | 5.679e-06 | $0.0527 | 2.00
+congestion x10 (about 20 full checkpoints in a row) | 2.840e-05 | $0.2633 | 10.00
+protocol fee margin +50% (one governance step) | 4.259e-06 | $0.0395 | 1.50
+provingCostPerMana x1.5 (one governance step) | 4.012e-06 | $0.0372 | 1.00
+provingCostPerMana x2/3 (one governance step down) | 2.058e-06 | $0.0191 | 1.00
+
+Block | UTC | fee per mana (AZTEC) | DA fee
+1 | 2026-10-26 09:52 | 2.195e-06 | 0
+1633 | 2026-10-27 14:20 | 2.424e-06 | 0
+3266 | 2026-10-28 10:30 | 1.832e-06 | 0
+4898 | 2026-10-29 07:57 | 1.828e-06 | 0
+6530 | 2026-10-30 14:42 | 2.548e-06 | 0
+8163 | 2026-10-31 14:40 | 2.101e-06 | 0
+9795 | 2026-11-02 03:26 | 1.955e-06 | 0
+11427 | 2026-11-03 08:39 | 2.044e-06 | 0
+13060 | 2026-11-04 15:59 | 3.526e-06 | 0
+14692 | 2026-11-05 05:00 | 2.194e-06 | 0
+16324 | 2026-11-06 12:56 | 2.118e-06 | 0
+17957 | 2026-11-07 13:39 | 2.126e-06 | 0
+19589 | 2026-11-08 03:35 | 2.233e-06 | 0
+21221 | 2026-11-09 05:34 | 2.168e-06 | 0
+22854 | 2026-11-10 07:22 | 2.122e-06 | 0
+24486 | 2026-11-11 07:48 | 2.085e-06 | 0
+26119 | 2026-11-12 11:24 | 2.156e-06 | 0
+27751 | 2026-11-13 16:10 | 2.888e-06 | 0
+29383 | 2026-11-14 15:12 | 3.213e-06 | 0
+31016 | 2026-11-15 17:52 | 2.468e-06 | 0
+32648 | 2026-11-17 01:50 | 2.459e-06 | 0
+34280 | 2026-11-18 09:34 | 2.297e-06 | 0
+35913 | 2026-11-19 12:32 | 2.603e-06 | 0
+37545 | 2026-11-20 19:42 | 9.035e-06 | 0
+39177 | 2026-11-21 19:11 | 2.479e-06 | 0
+40810 | 2026-11-22 06:00 | 2.457e-06 | 0
+42442 | 2026-11-22 14:40 | 2.492e-06 | 0
+44074 | 2026-11-22 22:52 | 2.529e-06 | 0
+45707 | 2026-11-23 09:41 | 2.542e-06 | 0
+47339 | 2026-11-23 18:14 | 2.840e-06 | 0
