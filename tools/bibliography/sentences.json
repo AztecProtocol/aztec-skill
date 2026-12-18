@@ -254,7 +254,7 @@
  "N:context7.json": "aztec-node's Context7 configuration: indexed folders, exclusions and rules for AI answers; open to see what Context7 indexes.",
  "N:yarn-project/aztec.js": "The aztec.js client SDK package, with its README and source; open to browse the TypeScript client API.",
  "N:v6.0.0:docs/docs": "General docs pages at v6.0.0, including the landing page and networks page; open for the networks page source.",
- "N:v6.0.0:docs/docs-developers": "Developer docs source at v6.0.0: overview, getting started, AI tooling and support pages; open for the docs text.",
+ "N:v6.0.0:docs/docs-developers": "Developer docs source at v6.0.0: overview, getting started, AI tooling and support pages; older than the published pages, with errors those don't have (§22.2).",
  "N:noir-projects/aztec-nr/aztec/src": "Source of the `aztec` crate: state variables, notes, messages, authwit, oracles, macros and more; open to read the API.",
  "N:yarn-project/end-to-end": "End-to-end test package exercising full client, node and L1 flows; open for working examples of most features.",
  "N:noir-projects/aztec-nr/aztec/src/oracle/version.nr": "Aztec.nr oracle version constants and the compatibility check run on each call; open to check a contract's oracle version.",
