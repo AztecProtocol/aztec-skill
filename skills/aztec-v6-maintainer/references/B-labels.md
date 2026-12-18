@@ -65,7 +65,7 @@ Each row is a bullet as first written, the label it went to, and why. The § is 
 
 | Bullet | Goes to | Why |
 |---|---|---|
-| §5.26 "Don't store an `Option<T>` in a `PublicMutable`" | Rules | it does not compile |
+| §5.1 "Always declare every owned type inside `Owned`" | Rules | it does not compile |
 | §7.9 "Don't set `to = self.address`" for a counterparty's proceeds | Rules, plus "Tempting:" in Watch out | the proceeds are locked; a first-party template does it |
 | §10.6 "Never hard-code the per-transaction gas cap; read it from the node" | Rules | the cap differs between networks |
 | §7.9 "Don't build a swap only from public functions and public balances" | Options (a public swap, with its leak and Fits when) | it works; it costs privacy, which some apps accept |
