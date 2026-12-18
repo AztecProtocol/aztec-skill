@@ -53,7 +53,7 @@ Any bullet that recommends, forbids or picks something needs one of these:
 ## When Aztec ships something
 
 1. Place it: a v6 tag, the v6 branch, or main only. A new major version is a decision for the maintainers.
-2. Find every affected line: grep the feature's names, Gaps in v6, State of play "Research and plans" and "Tech debt today", "not in v6", "on main", "not built", graph `Info: Support:` tags, §22.1, §22.2 and §23.2.
+2. Find every affected line: grep the feature's names, Gaps in v6, State of play "Research and plans" and "Tech debt today", "not in v6", "planned for", "on the v6 branch", "on main", "not built", graph `Info: Support:` tags, §22.1, §22.2 and §23.2.
 3. Update in place, in the present tense: move the gap to Build with the version it shipped in, update Support and Trodden tags and "Leaves at a glance", rewrite what the change resolves in State of play, and re-check Defaults and Opinions that rested on the old limit.
 4. Re-pin: add new sources with `add_entry.py`. Moving an existing pin to a newer tag is `pins.py` plus `repin.py` (see the bibliography README); check that every cited line range still points at the same text. `repin.py` rewrites the body's ranges only, so check those in `references/alpha-network-risks.md` by hand. Re-pin the claim checks with `checks/repin.py`, re-run them, and re-check each skill line whose check fails or changes result (`checks/README.md`).
 5. Update `SKILL.md` if a version, a script's behaviour or a dispatch row changes.
